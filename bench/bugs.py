@@ -54,7 +54,10 @@ async def main():
             if index is None:
                 from rag import Index
                 index = Index(whole, BENCH / ".work/index")
-            context, _ = index.retrieve(text, json.loads(r.content)["queries"][:12], RAG_TOKENS)
+            queries = json.loads(r.content)["queries"][:12]
+            if len({x for x in queries if len(x) > 2}) < 12:
+                raise SavantError(f"{area}: expected 12 search queries, got {queries}", "bad_queries")
+            context, _ = index.retrieve(text, queries, RAG_TOKENS)
         user = context + prompts.task(text)
         rec = {"area": area, "condition": cond, "effort": a.effort, "at": int(time.time())}
         try:
