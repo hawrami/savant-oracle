@@ -59,7 +59,11 @@ def ci(diffs, n=10000):
 def main():
     qs = {q["id"]: q for q in questions()}
     runs = [r for r in read_jsonl(RESULTS / "runs.jsonl") if not r.get("error")]
-    files = {k: pack(REPOS[k]).files for k in {q.get("repo", "main") for q in qs.values()}}
+    files = {k: pack(REPOS[k]).files for k in {q.get("repo", "main") for q in qs.values()} if REPOS[k].is_dir()}
+    key = lambda r: (r["id"], r["condition"], r["effort"], r["repeat"])  # noqa: E731
+    saved = {key(r): r["recall_with_text_search"] for r in json.loads((RESULTS / "scores.json").read_text())["rows"]}
+    if len(files) < len(REPOS):
+        print("Some benchmark repositories are not cloned, so recall with text search is taken from results/scores.json.\n")
     rows, seen = [], set()
     for r in runs:
         if (k := (r["id"], r["condition"], r["effort"], r["repeat"])) in seen:
@@ -69,7 +73,8 @@ def main():
         rows.append({**{k: r.get(k) for k in ("id", "type", "condition", "effort", "repeat", "seconds", "prompt_tokens", "cached_tokens",
                                               "completion_tokens", "raw_items", "truth_in_context", "tool_calls", "turns", "forced")},
                      "rejected": len(r["rejected"]), **score(q, r["citations"]),
-                     "recall_with_text_search": with_text_search(q, r["citations"], files[q.get("repo", "main")])})
+                     "recall_with_text_search": with_text_search(q, r["citations"], files[repo])
+                     if (repo := q.get("repo", "main")) in files else saved.get(key(r))})
         if q["type"] == "seeded-bugs":  # a finding that was not seeded may still be a real bug, so it cannot be called wrong
             rows[-1]["precision"] = rows[-1]["wrong"] = None
     by = defaultdict(list)
@@ -143,7 +148,20 @@ def main():
         md += ["", versus(ids, b="savant-grep", names="FULL − SAVANT-GREP"), "", f"Reading by the rule written beforehand: **{read}**.", "",
                f"SAVANT-GREP per answer, median: {st.median(r['turns'] for r in use):.0f} turns, {st.median(r['tool_calls'] for r in use):.0f} tool calls, "
                f"{st.median(r['prompt_tokens'] for r in use):,.0f} input tokens over all turns, {st.median(r['seconds'] for r in use):.0f} seconds without queueing "
-               f"(FULL on the same questions: {st.median(perq['full'][i]['seconds'] for i in ids):.0f}). Answers forced by a limit: {sum(bool(r['forced']) for r in use)} of {len(use)}."]
+               f"(FULL on the same questions: {st.median(perq['full'][i]['seconds'] for i in ids):.0f}). Answers forced by a limit: {sum(bool(r['forced']) for r in use)} of {len(use)}. "
+               f"Median over questions of the two-run median: {st.median(perq['savant-grep'][i]['seconds'] for i in ids):.0f} seconds."]
+        late = defaultdict(list)
+        for r in read_jsonl(RESULTS / "w_repeats.jsonl"):
+            late[r["id"]].append(score(qs[r["id"]], r["citations"])["recall"])
+        if late:  # run after everything above had been scored: shown beside the result, not in it
+            f = {i: mean([r["recall"] for r in by[("full", i)]] + late.get(i, [])) for i in ids}
+            d = [f[i] - perq["savant-grep"][i]["recall"] for i in ids]
+            lo, hi = ci(d)
+            again = "grep wins" if hi < 0 and mean(d) <= -0.15 else "long context needed" if lo > 0 and mean(d) >= 0.15 else "unclear or parity"
+            b = [f[i] - perq["rag"][i]["recall"] for i in ids]
+            md += ["", f"With FULL's {sum(map(len, late.values()))} later repeats on {len(late)} questions averaged in: FULL {pct(mean(list(f.values())))}, FULL − SAVANT-GREP "
+                   f"{100 * mean(d):+.1f} points ({100 * lo:+.1f} to {100 * hi:+.1f}), reading **{again}**. FULL − RAG-128K {100 * mean(b):+.1f} "
+                   f"({100 * ci(b)[0]:+.1f} to {100 * ci(b)[1]:+.1f})."]
     md += ["", "### Per question", "", "| Question | Truth | " + " | ".join(f"{c} recall / prec" for c in conds) + " |", "|---|---|" + "---|" * len(conds)]
     for i, q in qs.items():
         md.append(f"| {i} {q['type']} | {len(q['truth'])} | " + " | ".join(

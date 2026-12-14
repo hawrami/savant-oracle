@@ -60,7 +60,10 @@ async def main():
             p = packs[q.get("repo", "main")]
             user = f"<paths>\n{tree(p.files)}\n</paths>\n<task>\n{task_text(q)}\n</task>"
             r = await savant.complete(EXPAND, user, est_tokens(len(user)), EXPAND_SCHEMA, effort="low")
-            expanded[q["id"]] = json.loads(r.content)["queries"][:12]
+            got = json.loads(r.content)["queries"][:12]
+            if len({x for x in got if len(x) > 4}) < 12:  # W2 once got the placeholders "q1" and "q2", see the README's fine print
+                raise SavantError(f"{q['id']}: expected 12 search queries, got {got}", "bad_queries")
+            expanded[q["id"]] = got
             qfile.write_text(json.dumps(expanded, indent=1))
         return expanded[q["id"]]
 

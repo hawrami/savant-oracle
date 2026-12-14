@@ -377,10 +377,6 @@
   "unused base test class never subclassed",
   "ClassDef name=Base"
  ],
- "W2": [
-  "q1",
-  "q2"
- ],
  "W4": [
   "group=exact_macro_decl: {% macro array_append {% macro array_concat {% macro array_construct",
   "group=call_syntax: {{ array_append( {{ array_concat( {{ array_construct(",
@@ -632,5 +628,19 @@
   "cross-language files: zh-CN.json ko.json nl.json pl.json pt.json ru.json",
   "comparison task wording: top-level keys present in every translation file except ru.json",
   "test/validation: i18n_test.go translation keys"
+ ],
+ "W2": [
+  "path:*/src/* \"adapter.dispatch('\"",
+  "path:*/src/* 'adapter.dispatch(\"'",
+  "path:*/src/* \"adapter.dispatch(\"",
+  "path:*/src/* \"default__\"",
+  "path:*/src/* \"macro default__\"",
+  "path:*/src/* \"dispatch('\" \"macro_namespace\"",
+  "path:*/src/* \"adapter.dispatch('get_columns_in_relation'\"",
+  "path:*/src/* \"adapter.dispatch('list_relations_without_caching'\"",
+  "path:*/src/* \"adapter.dispatch('create_table_as'\"",
+  "path:*/src/* \"adapter.dispatch('drop_relation'\"",
+  "path:*/src/* \"adapter.dispatch('alter_relation\"",
+  "path:*/src/* \"adapter.dispatch\" \"{% macro\" \"__\""
  ]
 }

@@ -9,19 +9,19 @@ It packs every text file of the repository, up to about 3.6 million tokens, into
 | Same model, three ways to read the code | Share of the answers found |
 |---|---|
 | Search tools, as many rounds as it wants, 128K window | **98%** |
-| **Savant Oracle: the whole repository in one request** | **84%** |
-| Retrieval picks 128K tokens of code once | 27% |
+| **Savant Oracle: the whole repository in one request** | **84%** (82% with [later repeats](#does-it-take-a-long-context-or-just-better-searching)) |
+| Retrieval picks 128K tokens of code once | 31% |
 
 So one request over everything found far more than one round of retrieval, but **an agent that can keep searching did better still**. Claude Code with grep also found everything on the three of these questions it was given, and it was much better at [finding bugs](#finding-bugs-in-unmodified-code). If you need the most complete list, let your agent search. [The benchmark](#benchmark) has every number, good and bad.
 
 ## What it's for
 
-- **One call instead of a search.** Your agent asks once and gets a finished answer. The search agent above took a median of 12 rounds and 26 tool calls per question.
-- **Little to read.** A complete result was about 2,400 tokens (median, estimated). The search agent read about 49,000 tokens of search output to get there. A subagent that does the searching keeps that out of your main conversation too.
+- **One call instead of a search.** Your agent asks once and gets a finished answer. The search agent above took a median of 12 to 13 rounds and 26 to 27 tool calls per question.
+- **Little to read.** A complete result was about 2,800 tokens (median, [estimated](results/reading.json)). The search agent read about 49,000 tokens of search output to get there. A subagent that does the searching keeps that out of your main conversation too.
 - **A second opinion.** It doesn't depend on which searches the agent thought of. It also makes mistakes of its own, so treat the two as a check on each other.
 - **Checked citations.** Every quoted line is looked up in the file by code before your agent sees it.
 
-It isn't faster or lighter than searching. On these questions it took a median of 340 seconds against 232, and read 2.2 to 2.8 million input tokens per question (mostly cached) against about 560,000.
+It isn't faster or lighter than searching. On these questions it took a median of 340 seconds against 232 (averaged over two runs), and read 2.2 to 2.8 million input tokens per question (mostly cached) against about 560,000.
 
 ## Install
 
@@ -80,7 +80,7 @@ coding agent ──MCP──► savant-oracle
                        └─ verify    each quote must be found at the cited lines, or it is dropped
 ```
 
-- **One request holds everything.** The message is `<repository>` with every file, then a short `<task>`. The benchmark repository is 2,183 files and 2,213,455 prompt tokens as counted by the API.
+- **One request holds everything.** The message is `<repository>` with every file, then a short `<task>`. The benchmark repository is 2,183 files and about 2,213,500 prompt tokens as counted by the API.
 - **The prefix is cached.** All five tools share one system prompt, one schema and one byte-identical repository block, and only the task at the end differs. On a follow-up question 2,213,376 of about 2,213,480 input tokens came from the cache.
 - **Edits don't break the cache.** When the agent changes files, the original block stays as it was and the new versions are appended in an `<updates>` section. Once changes pass 10% of the repository or 150K tokens, it packs again.
 - **Citations are checked by code, not by the model.** Every item must carry a quote copied from the file. The verifier looks for it at the cited lines, corrects the line number if the quote is unique nearby, and drops it otherwise. Rejections are counted and returned.
@@ -108,13 +108,13 @@ coding agent ──MCP──► savant-oracle
 | All references to X | 8 | 97% | 98% | 100% (2 questions) |
 | Impact of changing X | 8 | 92% | 96% | 100% (3) |
 | Trace X across languages | 6 | 96% | 82% | 100% (2) |
-| **Whole-repo sets: which X have no Y** | 7 | **93%** | **27%** | 100% (3) |
+| **Whole-repo sets: which X have no Y** | 7 | **93%** | **38%** | 100% (3) |
 | Planted bugs | 5 | 80% | 70% | 100% (2) |
-| All | 34 | 92% | 76% | 100% (12) |
+| All | 34 | 92% | 78% | 100% (12) |
 
 **What it shows**
 
-- **Whole-repo sets are the only clear win over retrieval:** 66 points more recall (95% interval 41 to 86). That rests on 7 questions in one repository, so it was [tested again on another](#does-it-hold-on-another-repository). It is not a win over searching: see the next section.
+- **Whole-repo sets are the only clear win over retrieval:** 55 points more recall (95% interval 29 to 79). That rests on 7 questions in one repository, so it was [tested again on another](#does-it-hold-on-another-repository). It is not a win over searching: see the next section.
 - **On everything else, FULL and RAG-128K can't be told apart:** 3 points apart (interval -6 to +14).
 - **Claude Code with grep did better than both.** On its 12 questions, recall was 100% for grep, 87% for FULL and 72% for RAG-128K, and the median time was 55, 217 and 94 seconds. That includes three of the whole-repo sets.
 - **Precision,** the share of cited locations that are right, was 93% for FULL and 88% for RAG-128K. On the 12 shared questions it was 91% for FULL and 88% for grep, too close to call.
@@ -127,14 +127,15 @@ On these questions, better searching is enough. To find out, the same model got 
 
 | | FULL recall | SAVANT-GREP recall | RAG-128K recall | FULL precision | SAVANT-GREP precision |
 |---|---|---|---|---|---|
-| dbt-adapters (7) | 93% | 97% | 27% | 100% | 100% |
+| dbt-adapters (7) | 93% | 97% | 38% | 100% | 100% |
 | lazygit (12) | 78% | 98% | 27% | 89% | 96% |
-| **Both (19)** | **84%** | **98%** | **27%** | 93% | 98% |
+| **Both (19)** | **84%** | **98%** | **31%** | 93% | 98% |
 
 - **The search agent found 14.4 points more** (95% interval 3.3 to 28.6). It was ahead on 8 questions, level on 10 and behind on 1.
 - **By the rule written beforehand this counts as "unclear",** because "grep wins" needed 15 points. The whole interval is on the search agent's side, so the fair summary is that it did better.
+- **With FULL's later repeats the same rule reads "grep wins".** FULL was run twice more on the seven dbt-adapters questions after this had been scored. Averaging those runs in puts FULL at 82% and the gap at 15.9 points (4.8 to 29.9). The lead over RAG-128K stays large, at 51 points (34 to 68).
 - **Two questions make up most of the gap:** one FULL gave up on, and one with ambiguous wording, both described below. Without them the search agent is still ahead, by 5.2 points (1.2 to 10.1). That cut was made after seeing the results.
-- **Time and tokens per question, median:** FULL 340 seconds and one request of 2.2 to 2.8M input tokens. SAVANT-GREP 232 seconds and 557,000 input tokens over 12 rounds. FULL was faster on 8 of the 19.
+- **Time and tokens per question, median:** FULL 340 seconds and one request of 2.2 to 2.8M input tokens. SAVANT-GREP 232 seconds (average of its two runs) and 557,000 input tokens over 12 to 13 rounds. FULL was faster on 8 of the 19.
 - **Giving up:** FULL answered 1 of 19 with nothing, SAVANT-GREP none of 38 (each question was run twice). No SAVANT-GREP answer was cut short by a limit. In one of its two runs of the ambiguous question it took the other reading and listed 221 keys, which is complete on that reading but mostly wrong on ours. That is counted in its precision.
 
 ### Why retrieval falls short
@@ -143,7 +144,7 @@ This is how much of the answer retrieval puts in front of the model, measured wi
 
 ![Share of true locations inside the retrieved text, by budget](results/coverage.png)
 
-For ordinary questions 128K is plenty. For whole-repo sets on dbt-adapters it holds only 35% of the answer. With a 500K budget it holds 85%, but recall still reached only 52%, against 93% for FULL. On lazygit the same budgets hold 63% and 82%. One slice of the code, picked once, can't show that something is missing. In some retrieval runs the model said so and declined to answer, which is the right response but scores zero here. With the same window, the search agent could look up every candidate, and that closed the gap.
+For ordinary questions 128K is plenty. For whole-repo sets on dbt-adapters it holds only 47% of the answer. With a 500K budget it holds 95%, but recall still reached only 61%, against 93% for FULL. On lazygit the same budgets hold 63% and 82%. One slice of the code, picked once, can't show that something is missing. In some retrieval runs the model said so and declined to answer, which is the right response but scores zero here. With the same window, the search agent could look up every candidate, and that closed the gap.
 
 ### Does it hold on another repository?
 
@@ -183,7 +184,7 @@ Here too, a coding agent did better, by a wide margin. Each approach looked for 
 - **It misses literal matches in long input.** Asked to rename `is_dynamic_table`, FULL cited 8 of 15 places and skipped 7 that a plain search finds. This is why every answer also comes with `uncited_mentions`. That search was added and adjusted after these runs, so it isn't counted above.
 - **It found neither planted bug in one of five packages.** Grep found both, RAG-128K one. The other eight were all found.
 - **It over-reports on some changes.** On one rename, only 13% of the cited locations needed an edit.
-- **As a help with a plain rename it made no difference.** Claude Haiku 5.5 did the same tricky rename four times with the plugin and four times without. All eight passed, and it called the oracle in only one of the four runs where it could.
+- **As a help with a plain rename it made no difference.** Claude Haiku 5.5 did the same tricky rename four times with the plugin and four times without. All eight passed, and it called the oracle in only one of the four runs where it could. That run took 1,095 seconds, 706 of them waiting for our rate limit; the other seven took 38 to 59.
 
 ### Speed
 
@@ -193,20 +194,23 @@ Here too, a coding agent did better, by a wide margin. Each approach looked for 
 | FULL, searching a package for planted bugs, 5 questions | 962 s | 612 to 983 s |
 | FULL, searching a package for real bugs, 4 packages | 1,338 s | 1,000 to 1,680 s |
 | FULL, 12 whole-repo questions on lazygit (2.8M tokens, some not cached) | 440 s | 50 to 567 s |
-| RAG-128K, all runs | 100 s | |
-| SAVANT-GREP, 19 whole-repo questions on both repositories | 232 s | 45 to 701 s |
+| RAG-128K, all runs | 109 s | |
+| SAVANT-GREP, 19 whole-repo questions on both repositories, 38 runs | 252 s | 32 to 1,014 s |
 | Claude Code + grep, 12 questions | 55 s | |
 
-Times are per request, without time spent waiting for our own rate limits. Other jobs were sharing the account, so a quiet account may be faster. About 1% of FULL's citations were rejected by the verifier (5 of 435).
+Times are per request, without time spent waiting for our own rate limits. Other jobs were sharing the account, so a quiet account may be faster. About 1% of FULL's citations were rejected by the verifier (6 of 633).
 
 ### Fine print
 
+- The demo video asks a version of question W6, which FULL answered completely in all three of its runs. Other questions went less well: W5 swung between 20% and 80%.
+- **A mistake we corrected.** On one dbt-adapters question (W2) the retrieval baseline had searched with the placeholder words "q1" and "q2" instead of 12 real queries. A review found this on December 13. We fixed the check, had the queries written again and repeated W2's four retrieval runs. RAG-128K went from 11% to 84% on W2, from 27% to 38% on the seven questions and from 27% to 31% on all 19. The [faulty runs](results/w2_faulty_rag.jsonl) are kept. All 45 other questions had 12 queries.
 - Each question was run once, except that RAG-128K ran the dbt-adapters whole-repo sets three times and SAVANT-GREP ran all 19 twice. The average is used.
-- FULL was run twice more on the seven dbt-adapters whole-repo sets after everything else was scored. Mean recall was 93%, 84% and 90% in the three runs, 89% overall. The tables keep the first run (93%). [Answers](results/w_repeats.jsonl)
+- FULL was run twice more on the seven dbt-adapters whole-repo sets after everything else was scored. Mean recall was 93%, 84% and 90% in the three runs, 89% overall. The tables keep the first run (93%), and the [comparison with searching](#does-it-take-a-long-context-or-just-better-searching) shows what the repeats change. [Answers](results/w_repeats.jsonl)
 - SAVANT-GREP was tried out on three of the first 34 questions (R1, I3, T6) and on two Python libraries, never on the 19 it was scored on. Each of its requests could write up to 128K tokens, against 250K for FULL on lazygit.
 - One RAG-128K trace question returned an empty answer although all 12 true locations were in its context. It's scored as 0%, which accounts for the whole gap in that row.
 - The first planted-bug question hit the 128K output limit, so those five questions ran with a 250K limit in both conditions. It was then sent twice by accident, and the first complete answer counts.
 - An exploratory run on `dbt-spark` came before the bug-finding test and isn't in its table: 5 findings, 4 of them real ([local check](bench/bugs/confirm_spark.py)).
+- The bug-finding protocol also planned a low-effort run of FULL. It was not done.
 - Precision isn't given for planted bugs, because the other defects reported may be real.
 - The same AI agent built the tool, wrote the questions and reviewed the answers. Per-question scores are in [`results/tables.md`](results/tables.md), everything needed to check them is in [`bench/`](bench/), and every answer is in [`results/`](results/).
 
@@ -254,10 +258,14 @@ git clone https://github.com/jesseduffield/lazygit bench/.repos/confirm
 git -C bench/.repos/confirm checkout aa9d893321abbbbd5ef1d99ed748b4d42c3345ad
 git clone -q bench/.repos/dbt-adapters bench/.work/seeded/dbt-adapters && git -C bench/.work/seeded/dbt-adapters apply "$PWD/bench/seed_bugs.patch"
 export SAVANT_ORACLE_MAX_OUTPUT=250000
-uv run python bench/run.py --conditions rag full   # embedding the code for RAG takes a few hours on a laptop CPU
-uv run python bench/savant_grep.py --repeats 2      # the same model with search tools
-uv run python bench/retrieval.py && uv run python bench/score.py && uv run python bench/plot.py
+uv run --group bench python bench/run.py --conditions rag full   # embedding the code for RAG takes a few hours on a laptop CPU
+uv run --group bench python bench/savant_grep.py --repeats 2      # the same model with search tools
+uv run --group bench python bench/retrieval.py
+uv run --group bench python bench/score.py         # needs the clones above; rewrites results/tables.md
+uv run --group bench python bench/plot.py
 ```
+
+The embedding packages may have no build for the newest Python yet, so `.python-version` pins 3.12.
 
 `bench/agent.py` runs Claude Code with grep and uses your own Claude plan.
 
@@ -274,5 +282,6 @@ Everything by other people that the tool, the benchmark or the demo uses.
 | [jina-embeddings-v2-base-code](https://huggingface.co/jinaai/jina-embeddings-v2-base-code), Jina AI | not pinned | Apache-2.0 | Ranking in the RAG baseline | No |
 | [fastembed](https://github.com/qdrant/fastembed), Qdrant | pinned in `uv.lock` | Apache-2.0 | Runs that embedding model | No |
 | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), [httpx](https://github.com/encode/httpx), [pathspec](https://github.com/cpburnz/python-pathspec) | pinned in `uv.lock` | MIT, BSD-3-Clause, MPL-2.0 | The server itself | No, installed by `uv` |
+| NumPy, Matplotlib, PyYAML, regex, tree-sitter with its Go grammar, Jinja2 | see `pyproject.toml` and the scripts | open source | Benchmark scoring, charts, ground truth and bug checks | No |
 
 Both repositories are downloaded by the commands above. None of these projects has endorsed this one. Our own code is under the [MIT licence](LICENSE).

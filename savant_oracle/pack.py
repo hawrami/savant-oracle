@@ -7,9 +7,11 @@ every file that is left out is returned in `Pack.excluded` with a reason.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import os
 import re
+import signal
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -22,7 +24,7 @@ from .redact import is_secret_file, redact
 PACK_VERSION = 1  # bump when the rendered format changes
 
 # Characters of packed text per Savant token. The tokenizer is unpublished, so this
-# was calibrated against usage.prompt_tokens (see README, "Token counts").
+# was calibrated against usage.prompt_tokens (see "How it uses Savant" in the README).
 CHARS_PER_TOKEN = float(os.environ.get("SAVANT_ORACLE_CHARS_PER_TOKEN", "3.2"))
 # 4M window is shared by input and output; leave room for the answer and estimate error.
 DEFAULT_BUDGET = int(os.environ.get("SAVANT_ORACLE_BUDGET", "3600000"))
@@ -310,6 +312,8 @@ def main() -> None:
     ap.add_argument("--exclude", action="append")
     ap.add_argument("-o", "--output", help="write the exact packed text here")
     a = ap.parse_args()
+    with contextlib.suppress(AttributeError):  # no SIGPIPE on Windows
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # so that `| head` ends quietly
     p = pack(a.path, a.include, a.exclude)
     if a.output:
         Path(a.output).write_text(p.text, "utf-8", newline="")
