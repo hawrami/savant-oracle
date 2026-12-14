@@ -1,0 +1,246 @@
+id: T3
+type: trace
+tool: trace
+question: the Athena model config `lf_tags_config`, from where macros read it to the Python that applies the Lake
+  Formation tags. Cover Python and SQL/Jinja under src/. Leave out tests, documentation, docstrings and comments.
+derivation: grep in dbt-athena/src, comments removed
+truth:
+- any:
+  - path: dbt-athena/src/dbt/adapters/athena/impl.py
+    start: 164
+    end: 164
+- any:
+  - path: dbt-athena/src/dbt/adapters/athena/impl.py
+    start: 300
+    end: 301
+- any:
+  - path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+    start: 37
+    end: 37
+- any:
+  - path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+    start: 42
+    end: 45
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql
+    start: 9
+    end: 9
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql
+    start: 239
+    end: 240
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql
+    start: 6
+    end: 6
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql
+    start: 182
+    end: 183
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/view/create_or_replace_view.sql
+    start: 4
+    end: 4
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/view/create_or_replace_view.sql
+    start: 35
+    end: 36
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+    start: 37
+    end: 37
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+    start: 78
+    end: 79
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+    start: 93
+    end: 93
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+    start: 181
+    end: 182
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/snapshots/snapshot.sql
+    start: 131
+    end: 131
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/snapshots/snapshot.sql
+    start: 233
+    end: 234
+optional:
+- path: dbt-athena/README.md
+  start: 163
+  end: 163
+- path: dbt-athena/README.md
+  start: 244
+  end: 244
+- path: dbt-athena/README.md
+  start: 251
+  end: 252
+- path: dbt-athena/README.md
+  start: 264
+  end: 264
+- path: dbt-athena/README.md
+  start: 285
+  end: 285
+- path: dbt-athena/README.md
+  start: 316
+  end: 316
+- path: dbt-athena/README.md
+  start: 328
+  end: 328
+- path: dbt-athena/README.md
+  start: 716
+  end: 716
+- path: dbt-athena/src/dbt/adapters/athena/connections.py
+  start: 111
+  end: 111
+- path: dbt-athena/src/dbt/adapters/athena/connections.py
+  start: 148
+  end: 148
+- path: dbt-athena/src/dbt/adapters/athena/connections_legacy.py
+  start: 89
+  end: 89
+- path: dbt-athena/src/dbt/adapters/athena/connections_legacy.py
+  start: 124
+  end: 124
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 72
+  end: 73
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 141
+  end: 141
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 164
+  end: 164
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 282
+  end: 282
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 286
+  end: 287
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 294
+  end: 295
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 300
+  end: 301
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 312
+  end: 313
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 25
+  end: 25
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 32
+  end: 32
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 37
+  end: 37
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 42
+  end: 62
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 66
+  end: 66
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 70
+  end: 70
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 86
+  end: 91
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 103
+  end: 103
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 112
+  end: 113
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 118
+  end: 119
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 123
+  end: 131
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 136
+  end: 136
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 140
+  end: 151
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 160
+  end: 160
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 172
+  end: 172
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 179
+  end: 179
+- path: dbt-athena/src/dbt/adapters/athena/lakeformation.py
+  start: 185
+  end: 185
+- path: dbt-athena/src/dbt/include/athena/macros/adapters/schema.sql
+  start: 6
+  end: 6
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql
+  start: 9
+  end: 9
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql
+  start: 239
+  end: 240
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql
+  start: 6
+  end: 6
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql
+  start: 182
+  end: 183
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/view/create_or_replace_view.sql
+  start: 4
+  end: 4
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/view/create_or_replace_view.sql
+  start: 35
+  end: 36
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 37
+  end: 37
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 78
+  end: 79
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 93
+  end: 93
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 181
+  end: 182
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/snapshots/snapshot.sql
+  start: 131
+  end: 131
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/snapshots/snapshot.sql
+  start: 233
+  end: 234
+- path: dbt-athena/tests/unit/test_lakeformation.py
+  start: 6
+  end: 6
+- path: dbt-athena/tests/unit/test_lakeformation.py
+  start: 12
+  end: 15
+- path: dbt-athena/tests/unit/test_lakeformation.py
+  start: 77
+  end: 77
+- path: dbt-athena/tests/unit/test_lakeformation.py
+  start: 83
+  end: 84
+- path: dbt-athena/tests/unit/test_lakeformation.py
+  start: 88
+  end: 88
+- path: dbt-athena/tests/unit/test_lakeformation.py
+  start: 129
+  end: 131
+- path: dbt-athena/tests/unit/test_lakeformation.py
+  start: 136
+  end: 136
+- path: dbt-athena/tests/unit/test_lakeformation.py
+  start: 168
+  end: 171

@@ -1,0 +1,14 @@
+{
+  "name": "savant-oracle",
+  "description": "Savant Oracle: ask questions about a whole repository in one SubQ Savant request.",
+  "owner": {
+    "name": "Sharo Hawrami"
+  },
+  "plugins": [
+    {
+      "name": "savant-oracle",
+      "source": "./",
+      "description": "Ask questions about a whole repository in one SubQ Savant request and get verified file:line citations"
+    }
+  ]
+}

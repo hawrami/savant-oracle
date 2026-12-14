@@ -1,0 +1,112 @@
+id: I6
+type: impact
+tool: impact
+question: Rename the property `is_dynamic_table` on SnowflakeRelation to `is_dynamic`. Include tests.
+derivation: grep over dbt-snowflake, comments removed
+truth:
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation.py
+    start: 75
+    end: 75
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 96
+    end: 96
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 129
+    end: 129
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 218
+    end: 218
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/dynamic_table.sql
+    start: 41
+    end: 41
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/create.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/drop.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/replace.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/tests/functional/adapter/list_relations_tests/test_show_objects.py
+    start: 103
+    end: 103
+- any:
+  - path: dbt-snowflake/tests/unit/test_alter_relation_add_remove_columns_macro.py
+    start: 28
+    end: 28
+- any:
+  - path: dbt-snowflake/tests/unit/test_alter_relation_comment_macro.py
+    start: 49
+    end: 49
+- any:
+  - path: dbt-snowflake/tests/unit/test_alter_relation_comment_macro.py
+    start: 59
+    end: 59
+- any:
+  - path: dbt-snowflake/tests/unit/test_alter_relation_comment_macro.py
+    start: 94
+    end: 94
+- any:
+  - path: dbt-snowflake/tests/unit/test_alter_relation_comment_macro.py
+    start: 182
+    end: 182
+- any:
+  - path: dbt-snowflake/tests/unit/test_renamed_relations.py
+    start: 53
+    end: 53
+optional:
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation.py
+  start: 75
+  end: 75
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+  start: 96
+  end: 96
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+  start: 129
+  end: 129
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+  start: 218
+  end: 218
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/dynamic_table.sql
+  start: 41
+  end: 41
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/create.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/drop.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/replace.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/tests/functional/adapter/list_relations_tests/test_show_objects.py
+  start: 103
+  end: 103
+- path: dbt-snowflake/tests/unit/test_alter_relation_add_remove_columns_macro.py
+  start: 28
+  end: 28
+- path: dbt-snowflake/tests/unit/test_alter_relation_comment_macro.py
+  start: 49
+  end: 49
+- path: dbt-snowflake/tests/unit/test_alter_relation_comment_macro.py
+  start: 59
+  end: 59
+- path: dbt-snowflake/tests/unit/test_alter_relation_comment_macro.py
+  start: 94
+  end: 94
+- path: dbt-snowflake/tests/unit/test_alter_relation_comment_macro.py
+  start: 182
+  end: 182
+- path: dbt-snowflake/tests/unit/test_renamed_relations.py
+  start: 53
+  end: 53

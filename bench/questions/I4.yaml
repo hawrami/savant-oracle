@@ -1,0 +1,64 @@
+id: I4
+type: impact
+tool: impact
+question: Rename the adapter method `valid_incremental_strategies` to `supported_incremental_strategies` everywhere
+  it is defined.
+derivation: grep, comments removed
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1832
+    end: 1832
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1869
+    end: 1869
+- any:
+  - path: dbt-lakecompute/src/dbt/adapters/lakecompute/impl.py
+    start: 91
+    end: 91
+- any:
+  - path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/incremental.sql
+    start: 10
+    end: 10
+- any:
+  - path: dbt-lakecompute/tests/unit/test_impl.py
+    start: 30
+    end: 33
+- any:
+  - path: dbt-postgres/src/dbt/adapters/postgres/impl.py
+    start: 175
+    end: 175
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 708
+    end: 708
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+    start: 761
+    end: 761
+optional:
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 1832
+  end: 1832
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 1869
+  end: 1869
+- path: dbt-lakecompute/src/dbt/adapters/lakecompute/impl.py
+  start: 91
+  end: 91
+- path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/incremental.sql
+  start: 10
+  end: 10
+- path: dbt-lakecompute/tests/unit/test_impl.py
+  start: 30
+  end: 33
+- path: dbt-postgres/src/dbt/adapters/postgres/impl.py
+  start: 175
+  end: 175
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 708
+  end: 708
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 761
+  end: 761

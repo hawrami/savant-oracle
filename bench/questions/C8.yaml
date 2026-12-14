@@ -1,0 +1,578 @@
+id: C8
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which top-level keys are present in every translation file in pkg/i18n/translations except ru.json? Cite each key
+  in one of the other translation files or its field in pkg/i18n/english.go.
+derivation: set operations on the parsed JSON files
+truth:
+- what: CommitTooltip
+  any:
+  - path: pkg/i18n/english.go
+    start: 36
+    end: 36
+  - path: pkg/i18n/english.go
+    start: 1320
+    end: 1320
+  - path: pkg/i18n/translations/ja.json
+    start: 24
+    end: 24
+  - path: pkg/i18n/translations/ko.json
+    start: 21
+    end: 21
+  - path: pkg/i18n/translations/nl.json
+    start: 24
+    end: 24
+  - path: pkg/i18n/translations/pl.json
+    start: 20
+    end: 20
+  - path: pkg/i18n/translations/pt.json
+    start: 23
+    end: 23
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 24
+    end: 24
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 24
+    end: 24
+- what: CopyRelativeFilePath
+  any:
+  - path: pkg/i18n/english.go
+    start: 70
+    end: 70
+  - path: pkg/i18n/english.go
+    start: 1394
+    end: 1394
+  - path: pkg/i18n/translations/ja.json
+    start: 56
+    end: 56
+  - path: pkg/i18n/translations/ko.json
+    start: 44
+    end: 44
+  - path: pkg/i18n/translations/nl.json
+    start: 46
+    end: 46
+  - path: pkg/i18n/translations/pl.json
+    start: 51
+    end: 51
+  - path: pkg/i18n/translations/pt.json
+    start: 53
+    end: 53
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 56
+    end: 56
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 56
+    end: 56
+- what: CopyAbsoluteFilePath
+  any:
+  - path: pkg/i18n/english.go
+    start: 71
+    end: 71
+  - path: pkg/i18n/english.go
+    start: 1395
+    end: 1395
+  - path: pkg/i18n/translations/ja.json
+    start: 57
+    end: 57
+  - path: pkg/i18n/translations/ko.json
+    start: 45
+    end: 45
+  - path: pkg/i18n/translations/nl.json
+    start: 47
+    end: 47
+  - path: pkg/i18n/translations/pl.json
+    start: 52
+    end: 52
+  - path: pkg/i18n/translations/pt.json
+    start: 54
+    end: 54
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 57
+    end: 57
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 57
+    end: 57
+- what: CopySelectedDiff
+  any:
+  - path: pkg/i18n/english.go
+    start: 73
+    end: 73
+  - path: pkg/i18n/english.go
+    start: 1397
+    end: 1397
+  - path: pkg/i18n/translations/ja.json
+    start: 59
+    end: 59
+  - path: pkg/i18n/translations/ko.json
+    start: 46
+    end: 46
+  - path: pkg/i18n/translations/nl.json
+    start: 49
+    end: 49
+  - path: pkg/i18n/translations/pl.json
+    start: 54
+    end: 54
+  - path: pkg/i18n/translations/pt.json
+    start: 56
+    end: 56
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 59
+    end: 59
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 59
+    end: 59
+- what: CopyAllFilesDiff
+  any:
+  - path: pkg/i18n/english.go
+    start: 74
+    end: 74
+  - path: pkg/i18n/english.go
+    start: 1398
+    end: 1398
+  - path: pkg/i18n/translations/ja.json
+    start: 60
+    end: 60
+  - path: pkg/i18n/translations/ko.json
+    start: 47
+    end: 47
+  - path: pkg/i18n/translations/nl.json
+    start: 50
+    end: 50
+  - path: pkg/i18n/translations/pl.json
+    start: 55
+    end: 55
+  - path: pkg/i18n/translations/pt.json
+    start: 57
+    end: 57
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 60
+    end: 60
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 60
+    end: 60
+- what: NoContentToCopyError
+  any:
+  - path: pkg/i18n/english.go
+    start: 76
+    end: 76
+  - path: pkg/i18n/english.go
+    start: 1400
+    end: 1400
+  - path: pkg/i18n/translations/ja.json
+    start: 62
+    end: 62
+  - path: pkg/i18n/translations/ko.json
+    start: 48
+    end: 48
+  - path: pkg/i18n/translations/nl.json
+    start: 52
+    end: 52
+  - path: pkg/i18n/translations/pl.json
+    start: 57
+    end: 57
+  - path: pkg/i18n/translations/pt.json
+    start: 59
+    end: 59
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 62
+    end: 62
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 62
+    end: 62
+- what: FileNameCopiedToast
+  any:
+  - path: pkg/i18n/english.go
+    start: 77
+    end: 77
+  - path: pkg/i18n/english.go
+    start: 1401
+    end: 1401
+  - path: pkg/i18n/translations/ja.json
+    start: 63
+    end: 63
+  - path: pkg/i18n/translations/ko.json
+    start: 49
+    end: 49
+  - path: pkg/i18n/translations/nl.json
+    start: 53
+    end: 53
+  - path: pkg/i18n/translations/pl.json
+    start: 58
+    end: 58
+  - path: pkg/i18n/translations/pt.json
+    start: 60
+    end: 60
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 63
+    end: 63
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 63
+    end: 63
+- what: FilePathCopiedToast
+  any:
+  - path: pkg/i18n/english.go
+    start: 78
+    end: 78
+  - path: pkg/i18n/english.go
+    start: 1402
+    end: 1402
+  - path: pkg/i18n/translations/ja.json
+    start: 64
+    end: 64
+  - path: pkg/i18n/translations/ko.json
+    start: 50
+    end: 50
+  - path: pkg/i18n/translations/nl.json
+    start: 54
+    end: 54
+  - path: pkg/i18n/translations/pl.json
+    start: 59
+    end: 59
+  - path: pkg/i18n/translations/pt.json
+    start: 61
+    end: 61
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 64
+    end: 64
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 64
+    end: 64
+- what: FileDiffCopiedToast
+  any:
+  - path: pkg/i18n/english.go
+    start: 79
+    end: 79
+  - path: pkg/i18n/english.go
+    start: 1403
+    end: 1403
+  - path: pkg/i18n/translations/ja.json
+    start: 65
+    end: 65
+  - path: pkg/i18n/translations/ko.json
+    start: 51
+    end: 51
+  - path: pkg/i18n/translations/nl.json
+    start: 55
+    end: 55
+  - path: pkg/i18n/translations/pl.json
+    start: 60
+    end: 60
+  - path: pkg/i18n/translations/pt.json
+    start: 62
+    end: 62
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 65
+    end: 65
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 65
+    end: 65
+- what: AllFilesDiffCopiedToast
+  any:
+  - path: pkg/i18n/english.go
+    start: 80
+    end: 80
+  - path: pkg/i18n/english.go
+    start: 1404
+    end: 1404
+  - path: pkg/i18n/translations/ja.json
+    start: 66
+    end: 66
+  - path: pkg/i18n/translations/ko.json
+    start: 52
+    end: 52
+  - path: pkg/i18n/translations/nl.json
+    start: 56
+    end: 56
+  - path: pkg/i18n/translations/pl.json
+    start: 61
+    end: 61
+  - path: pkg/i18n/translations/pt.json
+    start: 63
+    end: 63
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 66
+    end: 66
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 66
+    end: 66
+- what: DeleteBranchTitle
+  any:
+  - path: pkg/i18n/english.go
+    start: 141
+    end: 141
+  - path: pkg/i18n/english.go
+    start: 1424
+    end: 1424
+  - path: pkg/i18n/translations/ja.json
+    start: 103
+    end: 103
+  - path: pkg/i18n/translations/ko.json
+    start: 67
+    end: 67
+  - path: pkg/i18n/translations/nl.json
+    start: 92
+    end: 92
+  - path: pkg/i18n/translations/pl.json
+    start: 92
+    end: 92
+  - path: pkg/i18n/translations/pt.json
+    start: 95
+    end: 95
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 106
+    end: 106
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 107
+    end: 107
+- what: DeleteBranchesTitle
+  any:
+  - path: pkg/i18n/english.go
+    start: 142
+    end: 142
+  - path: pkg/i18n/english.go
+    start: 1425
+    end: 1425
+  - path: pkg/i18n/translations/ja.json
+    start: 104
+    end: 104
+  - path: pkg/i18n/translations/ko.json
+    start: 68
+    end: 68
+  - path: pkg/i18n/translations/nl.json
+    start: 93
+    end: 93
+  - path: pkg/i18n/translations/pl.json
+    start: 93
+    end: 93
+  - path: pkg/i18n/translations/pt.json
+    start: 96
+    end: 96
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 107
+    end: 107
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 108
+    end: 108
+- what: DeleteLocalBranch
+  any:
+  - path: pkg/i18n/english.go
+    start: 143
+    end: 143
+  - path: pkg/i18n/english.go
+    start: 1159
+    end: 1159
+  - path: pkg/i18n/english.go
+    start: 1426
+    end: 1426
+  - path: pkg/i18n/english.go
+    start: 2399
+    end: 2399
+  - path: pkg/i18n/translations/ja.json
+    start: 105
+    end: 105
+  - path: pkg/i18n/translations/ja.json
+    start: 789
+    end: 789
+  - path: pkg/i18n/translations/ko.json
+    start: 69
+    end: 69
+  - path: pkg/i18n/translations/nl.json
+    start: 94
+    end: 94
+  - path: pkg/i18n/translations/pl.json
+    start: 94
+    end: 94
+  - path: pkg/i18n/translations/pl.json
+    start: 687
+    end: 687
+  - path: pkg/i18n/translations/pt.json
+    start: 97
+    end: 97
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 108
+    end: 108
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 884
+    end: 884
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 109
+    end: 109
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 921
+    end: 921
+- what: DeleteLocalBranches
+  any:
+  - path: pkg/i18n/english.go
+    start: 144
+    end: 144
+  - path: pkg/i18n/english.go
+    start: 1427
+    end: 1427
+  - path: pkg/i18n/translations/ja.json
+    start: 106
+    end: 106
+  - path: pkg/i18n/translations/ko.json
+    start: 70
+    end: 70
+  - path: pkg/i18n/translations/nl.json
+    start: 95
+    end: 95
+  - path: pkg/i18n/translations/pl.json
+    start: 95
+    end: 95
+  - path: pkg/i18n/translations/pt.json
+    start: 98
+    end: 98
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 109
+    end: 109
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 110
+    end: 110
+- what: ForceDeleteBranchTitle
+  any:
+  - path: pkg/i18n/english.go
+    start: 149
+    end: 149
+  - path: pkg/i18n/english.go
+    start: 1432
+    end: 1432
+  - path: pkg/i18n/translations/ja.json
+    start: 111
+    end: 111
+  - path: pkg/i18n/translations/ko.json
+    start: 71
+    end: 71
+  - path: pkg/i18n/translations/nl.json
+    start: 97
+    end: 97
+  - path: pkg/i18n/translations/pl.json
+    start: 100
+    end: 100
+  - path: pkg/i18n/translations/pt.json
+    start: 103
+    end: 103
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 114
+    end: 114
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 115
+    end: 115
+- what: CheckoutTypeNewBranch
+  any:
+  - path: pkg/i18n/english.go
+    start: 163
+    end: 163
+  - path: pkg/i18n/english.go
+    start: 1446
+    end: 1446
+  - path: pkg/i18n/translations/ja.json
+    start: 125
+    end: 125
+  - path: pkg/i18n/translations/ko.json
+    start: 78
+    end: 78
+  - path: pkg/i18n/translations/nl.json
+    start: 108
+    end: 108
+  - path: pkg/i18n/translations/pl.json
+    start: 113
+    end: 113
+  - path: pkg/i18n/translations/pt.json
+    start: 117
+    end: 117
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 128
+    end: 128
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 129
+    end: 129
+- what: EditFileTooltip
+  any:
+  - path: pkg/i18n/english.go
+    start: 313
+    end: 313
+  - path: pkg/i18n/english.go
+    start: 1597
+    end: 1597
+  - path: pkg/i18n/translations/ja.json
+    start: 219
+    end: 219
+  - path: pkg/i18n/translations/ko.json
+    start: 119
+    end: 119
+  - path: pkg/i18n/translations/nl.json
+    start: 178
+    end: 178
+  - path: pkg/i18n/translations/pl.json
+    start: 196
+    end: 196
+  - path: pkg/i18n/translations/pt.json
+    start: 218
+    end: 218
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 234
+    end: 234
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 235
+    end: 235
+- what: OpenInEditor
+  any:
+  - path: pkg/i18n/english.go
+    start: 316
+    end: 316
+  - path: pkg/i18n/english.go
+    start: 1600
+    end: 1600
+  - path: pkg/i18n/translations/ja.json
+    start: 222
+    end: 222
+  - path: pkg/i18n/translations/ko.json
+    start: 121
+    end: 121
+  - path: pkg/i18n/translations/nl.json
+    start: 181
+    end: 181
+  - path: pkg/i18n/translations/pl.json
+    start: 199
+    end: 199
+  - path: pkg/i18n/translations/pt.json
+    start: 221
+    end: 221
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 237
+    end: 237
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 238
+    end: 238
+- what: Delete
+  any:
+  - path: pkg/i18n/english.go
+    start: 600
+    end: 600
+  - path: pkg/i18n/english.go
+    start: 1891
+    end: 1891
+  - path: pkg/i18n/translations/ja.json
+    start: 388
+    end: 388
+  - path: pkg/i18n/translations/ko.json
+    start: 174
+    end: 174
+  - path: pkg/i18n/translations/nl.json
+    start: 296
+    end: 296
+  - path: pkg/i18n/translations/pl.json
+    start: 333
+    end: 333
+  - path: pkg/i18n/translations/pt.json
+    start: 389
+    end: 389
+  - path: pkg/i18n/translations/zh-CN.json
+    start: 442
+    end: 442
+  - path: pkg/i18n/translations/zh-TW.json
+    start: 453
+    end: 453
+optional: []

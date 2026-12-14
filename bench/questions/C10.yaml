@@ -1,0 +1,196 @@
+id: C10
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which type names are declared at the top level of more than one package in this repository? Ignore _test.go files
+  and everything under pkg/integration/tests. Cite at least one declaration per name.
+derivation: top-level type declarations grouped by name
+truth:
+- what: Author
+  any:
+  - path: pkg/commands/git_commands/commit.go
+    start: 261
+    end: 261
+  - path: pkg/commands/models/author.go
+    start: 6
+    end: 6
+- what: BisectStatus
+  any:
+  - path: pkg/commands/git_commands/bisect_info.go
+    start: 45
+    end: 45
+  - path: pkg/gui/presentation/commits.go
+    start: 266
+    end: 266
+- what: Branch
+  any:
+  - path: pkg/commands/models/branch.go
+    start: 10
+    end: 10
+  - path: pkg/gui/services/custom_commands/models.go
+    start: 52
+    end: 52
+- what: Commit
+  any:
+  - path: pkg/commands/models/commit.go
+    start: 46
+    end: 46
+  - path: pkg/gui/services/custom_commands/models.go
+    start: 16
+    end: 16
+- what: CommitFile
+  any:
+  - path: pkg/commands/models/commit_file.go
+    start: 4
+    end: 4
+  - path: pkg/gui/services/custom_commands/models.go
+    start: 94
+    end: 94
+- what: Common
+  any:
+  - path: pkg/common/common.go
+    start: 13
+    end: 13
+  - path: pkg/integration/components/common.go
+    start: 6
+    end: 6
+- what: ContextCommon
+  any:
+  - path: pkg/gui/context/context_common.go
+    start: 8
+    end: 8
+  - path: pkg/gui/types/common.go
+    start: 20
+    end: 20
+- what: File
+  any:
+  - path: pkg/commands/models/file.go
+    start: 11
+    end: 11
+  - path: pkg/gui/services/custom_commands/models.go
+    start: 31
+    end: 31
+- what: GithubRepositoryOwner
+  any:
+  - path: pkg/commands/git_commands/github.go
+    start: 94
+    end: 94
+  - path: pkg/commands/models/github.go
+    start: 23
+    end: 23
+- what: Gui
+  any:
+  - path: pkg/gocui/gui.go
+    start: 150
+    end: 150
+  - path: pkg/gui/gui.go
+    start: 65
+    end: 65
+- what: GuiDriver
+  any:
+  - path: pkg/gui/gui_driver.go
+    start: 20
+    end: 20
+  - path: pkg/integration/types/types.go
+    start: 25
+    end: 25
+- what: HelperCommon
+  any:
+  - path: pkg/gui/controllers/helpers/helpers.go
+    start: 9
+    end: 9
+  - path: pkg/gui/types/common.go
+    start: 16
+    end: 16
+- what: IconProperties
+  any:
+  - path: pkg/config/user_config.go
+    start: 849
+    end: 849
+  - path: pkg/gui/presentation/icons/icons.go
+    start: 9
+    end: 9
+- what: IntegrationTest
+  any:
+  - path: pkg/gui/test_mode.go
+    start: 16
+    end: 16
+  - path: pkg/integration/components/test.go
+    start: 34
+    end: 34
+  - path: pkg/integration/types/types.go
+    start: 14
+    end: 14
+- what: LineRange
+  any:
+  - path: pkg/commands/models/line_range.go
+    start: 5
+    end: 5
+  - path: pkg/ipc/ipc.go
+    start: 53
+    end: 53
+- what: Node
+  any:
+  - path: pkg/gui/filetree/node.go
+    start: 14
+    end: 14
+  - path: pkg/jsonschema/generate_config_docs.go
+    start: 18
+    end: 18
+- what: Remote
+  any:
+  - path: pkg/commands/models/remote.go
+    start: 4
+    end: 4
+  - path: pkg/gui/services/custom_commands/models.go
+    start: 76
+    end: 76
+- what: RemoteBranch
+  any:
+  - path: pkg/commands/models/remote_branch.go
+    start: 4
+    end: 4
+  - path: pkg/gui/services/custom_commands/models.go
+    start: 71
+    end: 71
+- what: StashEntry
+  any:
+  - path: pkg/commands/models/stash_entry.go
+    start: 6
+    end: 6
+  - path: pkg/gui/services/custom_commands/models.go
+    start: 88
+    end: 88
+- what: State
+  any:
+  - path: pkg/gui/mergeconflicts/state.go
+    start: 11
+    end: 11
+  - path: pkg/snake/snake.go
+    start: 33
+    end: 33
+- what: Tag
+  any:
+  - path: pkg/commands/models/tag.go
+    start: 4
+    end: 4
+  - path: pkg/gui/services/custom_commands/models.go
+    start: 83
+    end: 83
+- what: Views
+  any:
+  - path: pkg/gui/types/views.go
+    start: 5
+    end: 5
+  - path: pkg/integration/components/views.go
+    start: 9
+    end: 9
+- what: Worktree
+  any:
+  - path: pkg/commands/models/worktree.go
+    start: 4
+    end: 4
+  - path: pkg/gui/services/custom_commands/models.go
+    start: 99
+    end: 99
+optional: []

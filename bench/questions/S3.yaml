@@ -1,0 +1,20 @@
+id: S3
+type: seeded-bugs
+tool: bugs
+repo: seeded
+scope: ' in dbt-snowflake (files under dbt-snowflake/src)'
+focus: cross-file contract mismatches, where one file produces or passes something (a key, column, argument order,
+  constant, config name) that another file expects differently
+derivation: bugs injected by bench/truth/seed.py; see bench/seed_bugs.patch
+truth:
+- what: the dynamic table ALTER passes init warehouse before warehouse, reversed from the helper macro's signature
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
+    start: 22
+    end: 23
+- what: the parser reads snowflake_initialization_warehouse but describe_dynamic_table returns initialization_warehouse
+  any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+    start: 230
+    end: 230
+optional: []

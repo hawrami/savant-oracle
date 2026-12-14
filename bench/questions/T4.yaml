@@ -1,0 +1,233 @@
+id: T4
+type: trace
+tool: trace
+question: '`query_tag` in dbt-snowflake: the profile setting and the model config, and every place it is set on,
+  reset on or removed from a session. Cover Python and SQL/Jinja under src/. Leave out tests, documentation, docstrings
+  and comments.'
+derivation: grep in dbt-snowflake/src, comments removed
+truth:
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/connections.py
+    start: 227
+    end: 227
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/connections.py
+    start: 331
+    end: 331
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/connections.py
+    start: 669
+    end: 670
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+    start: 156
+    end: 156
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 143
+    end: 144
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 148
+    end: 149
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 153
+    end: 159
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 165
+    end: 166
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 170
+    end: 178
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/dynamic_table.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/dynamic_table.sql
+    start: 27
+    end: 27
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+    start: 130
+    end: 130
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+    start: 252
+    end: 252
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/interactive_table.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/interactive_table.sql
+    start: 20
+    end: 20
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+    start: 125
+    end: 125
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+    start: 129
+    end: 129
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/snapshot.sql
+    start: 2
+    end: 5
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/table.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/table.sql
+    start: 38
+    end: 38
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/test.sql
+    start: 3
+    end: 5
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/view.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/view.sql
+    start: 10
+    end: 10
+optional:
+- path: dbt-snowflake/.claude/skills/snowflake-development.md
+  start: 84
+  end: 84
+- path: dbt-snowflake/.claude/skills/snowflake-development.md
+  start: 236
+  end: 236
+- path: dbt-snowflake/src/dbt/adapters/snowflake/connections.py
+  start: 227
+  end: 227
+- path: dbt-snowflake/src/dbt/adapters/snowflake/connections.py
+  start: 331
+  end: 331
+- path: dbt-snowflake/src/dbt/adapters/snowflake/connections.py
+  start: 669
+  end: 670
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 156
+  end: 156
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+  start: 143
+  end: 144
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+  start: 148
+  end: 149
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+  start: 153
+  end: 159
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+  start: 165
+  end: 166
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+  start: 170
+  end: 178
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/dynamic_table.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/dynamic_table.sql
+  start: 27
+  end: 27
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+  start: 130
+  end: 130
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+  start: 252
+  end: 252
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/interactive_table.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/interactive_table.sql
+  start: 20
+  end: 20
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+  start: 125
+  end: 125
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+  start: 129
+  end: 129
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/snapshot.sql
+  start: 2
+  end: 5
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/table.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/table.sql
+  start: 38
+  end: 38
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/test.sql
+  start: 3
+  end: 5
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/view.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/view.sql
+  start: 10
+  end: 10
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 5
+  end: 6
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 21
+  end: 21
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 31
+  end: 31
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 39
+  end: 39
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 45
+  end: 45
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 52
+  end: 56
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 65
+  end: 65
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 74
+  end: 76
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 82
+  end: 82
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 90
+  end: 90
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 96
+  end: 107
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 114
+  end: 116
+- path: dbt-snowflake/tests/functional/query_tag/test_query_tags.py
+  start: 122
+  end: 129
+- path: dbt-snowflake/tests/unit/test_insert_overwrite_macro.py
+  start: 93
+  end: 97
+- path: dbt-snowflake/tests/unit/test_snowflake_adapter.py
+  start: 486
+  end: 487
+- path: dbt-snowflake/tests/unit/test_snowflake_adapter.py
+  start: 508
+  end: 508
+- path: dbt-snowflake/tests/unit/test_snowflake_adapter.py
+  start: 516
+  end: 518
+- path: dbt-snowflake/tests/unit/test_snowflake_adapter.py
+  start: 762
+  end: 764
+- path: dbt-snowflake/tests/unit/test_snowflake_adapter.py
+  start: 787
+  end: 787

@@ -1,0 +1,32 @@
+id: W7
+type: whole-repo
+tool: ask
+question: Adapters declare behavior flags (BehaviorFlag objects or equivalent dicts with a name and a default).
+  Which declared flags are never mentioned in any Python test file in the repository? Cite each flag's declaration.
+derivation: list of the 13 declared flags minus names found under any tests/ directory
+truth:
+- what: require_batched_execution_for_custom_microbatch_strategy
+  any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 127
+    end: 127
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 126
+    end: 126
+- what: postgres_skip_autocommit_transaction_statements
+  any:
+  - path: dbt-postgres/src/dbt/adapters/postgres/impl.py
+    start: 34
+    end: 34
+  - path: dbt-postgres/src/dbt/adapters/postgres/impl.py
+    start: 33
+    end: 33
+- what: redshift_skip_autocommit_transaction_statements
+  any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 87
+    end: 87
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 86
+    end: 86
+optional: []

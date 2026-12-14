@@ -1,0 +1,41 @@
+id: W5
+type: whole-repo
+tool: ask
+question: 'Find dead macros: which adapter-prefixed macros (`<adapter>__<name>`) can never run, because nothing
+  dispatches `<name>` (by literal or by constructed name) and nothing calls the full name? Cite each definition.
+  Only look at files under a package''s src/ directory, and ignore the dbt-tests-adapter package, tests and changelogs.'
+derivation: macro index minus dispatch names minus all literal references; the <type>_function_<language> family
+  is alive through BaseRelation.get_function_macro_name (manual)
+truth:
+- what: bigquery__alter_relation_add_columns
+  any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql
+    start: 162
+    end: 162
+- what: bigquery__alter_relation_drop_columns
+  any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql
+    start: 177
+    end: 177
+- what: bigquery__get_replace_materialized_view_as_sql
+  any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/relations/materialized_view/replace.sql
+    start: 1
+    end: 1
+- what: bigquery__upload_file
+  any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql
+    start: 247
+    end: 247
+- what: snowflake__get_drop_view_sql
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/view/drop.sql
+    start: 1
+    end: 1
+optional:
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/describe.sql
+  start: 1
+  end: 1
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/interactive_table/describe.sql
+  start: 1
+  end: 1

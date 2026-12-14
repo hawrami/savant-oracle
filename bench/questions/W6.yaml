@@ -1,0 +1,39 @@
+id: W6
+type: whole-repo
+tool: ask
+question: dbt-tests-adapter ships reusable test classes whose names start with `Base`. Which of them are never subclassed,
+  imported or referenced by any other Python code in the repository, so that their tests never run here? Cite each
+  class definition.
+derivation: AST scan for Base* classes whose name occurs exactly once in all Python files
+truth:
+- what: BaseRunOperationRollsBackOnFailure
+  any:
+  - path: dbt-tests-adapter/src/dbt/tests/adapter/run_operation/test_run_operation_transactions.py
+    start: 45
+    end: 45
+- what: BaseSnapshotColumnNames
+  any:
+  - path: dbt-tests-adapter/src/dbt/tests/adapter/simple_snapshot/test_various_configs.py
+    start: 38
+    end: 38
+- what: BaseSnapshotColumnNamesFromDbtProject
+  any:
+  - path: dbt-tests-adapter/src/dbt/tests/adapter/simple_snapshot/test_various_configs.py
+    start: 68
+    end: 68
+- what: BaseSnapshotInvalidColumnNames
+  any:
+  - path: dbt-tests-adapter/src/dbt/tests/adapter/simple_snapshot/test_various_configs.py
+    start: 113
+    end: 113
+- what: BaseSnapshotDbtValidToCurrent
+  any:
+  - path: dbt-tests-adapter/src/dbt/tests/adapter/simple_snapshot/test_various_configs.py
+    start: 179
+    end: 179
+- what: BaseSnapshotMultiUniqueKey
+  any:
+  - path: dbt-tests-adapter/src/dbt/tests/adapter/simple_snapshot/test_various_configs.py
+    start: 230
+    end: 230
+optional: []

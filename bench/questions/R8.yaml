@@ -1,0 +1,70 @@
+id: R8
+type: references
+tool: ask
+question: List every place where either of the model configs `merge_update_columns` or `merge_exclude_columns` is
+  read from config (not where an already-read value is passed along). Only look at files under a package's src/
+  directory, and ignore the dbt-tests-adapter package, tests and changelogs.
+derivation: grep for get('merge_update_columns' / 'merge_exclude_columns'
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/merge.sql
+    start: 18
+    end: 19
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/merge.sql
+    start: 83
+    end: 84
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/materializations/incremental_merge.sql
+    start: 4
+    end: 5
+- any:
+  - path: dbt-spark/src/dbt/include/spark/macros/materializations/incremental/strategies.sql
+    start: 32
+    end: 33
+optional:
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/column_helpers.sql
+  start: 57
+  end: 73
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/merge.sql
+  start: 18
+  end: 20
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/merge.sql
+  start: 1
+  end: 10
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/merge.sql
+  start: 14
+  end: 17
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/merge.sql
+  start: 83
+  end: 86
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/merge.sql
+  start: 106
+  end: 106
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/merge.sql
+  start: 131
+  end: 134
+- path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+  start: 184
+  end: 184
+- path: dbt-redshift/src/dbt/include/redshift/macros/materializations/incremental_merge.sql
+  start: 4
+  end: 7
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 158
+  end: 158
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+  start: 107
+  end: 107
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/merge.sql
+  start: 41
+  end: 43
+- path: dbt-spark/src/dbt/adapters/spark/impl.py
+  start: 87
+  end: 87
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/incremental/column_helpers.sql
+  start: 1
+  end: 13
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/incremental/strategies.sql
+  start: 29
+  end: 34

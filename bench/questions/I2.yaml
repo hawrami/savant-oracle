@@ -1,0 +1,194 @@
+id: I2
+type: impact
+tool: impact
+question: Rename the macro `get_incremental_microbatch_sql` (and its adapter-specific implementations) to `get_incremental_batched_sql`.
+  The user-facing strategy name stays 'microbatch'.
+derivation: grep for the literal name, plus the f-string lookup in get_incremental_strategy_macro (manual)
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1878
+    end: 1878
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/strategies.sql
+    start: 69
+    end: 71
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/strategies.sql
+    start: 75
+    end: 75
+- any:
+  - path: dbt-postgres/src/dbt/include/postgres/macros/materializations/incremental_strategies.sql
+    start: 12
+    end: 12
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/materializations/incremental_merge.sql
+    start: 57
+    end: 57
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/merge.sql
+    start: 82
+    end: 82
+optional:
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 1847
+  end: 1847
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 1852
+  end: 1852
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/incremental.sql
+  start: 36
+  end: 36
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/strategies.sql
+  start: 77
+  end: 77
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/helpers.sql
+  start: 5
+  end: 10
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/helpers.sql
+  start: 16
+  end: 19
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/helpers.sql
+  start: 23
+  end: 23
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql
+  start: 3
+  end: 3
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql
+  start: 39
+  end: 39
+- path: dbt-athena/tests/functional/adapter/test_incremental_microbatch.py
+  start: 30
+  end: 30
+- path: dbt-athena/tests/functional/adapter/test_incremental_microbatch.py
+  start: 57
+  end: 57
+- path: dbt-athena/tests/functional/adapter/test_incremental_microbatch.py
+  start: 84
+  end: 84
+- path: dbt-athena/tests/functional/adapter/test_incremental_microbatch.py
+  start: 97
+  end: 97
+- path: dbt-athena/tests/functional/adapter/test_incremental_microbatch.py
+  start: 129
+  end: 129
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental.sql
+  start: 7
+  end: 9
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental.sql
+  start: 13
+  end: 13
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental.sql
+  start: 55
+  end: 55
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental.sql
+  start: 98
+  end: 100
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/microbatch.sql
+  start: 4
+  end: 4
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/microbatch.sql
+  start: 11
+  end: 11
+- path: dbt-bigquery/tests/functional/adapter/incremental/incremental_strategy_fixtures.py
+  start: 704
+  end: 704
+- path: dbt-bigquery/tests/functional/adapter/incremental/incremental_strategy_fixtures.py
+  start: 748
+  end: 748
+- path: dbt-bigquery/tests/functional/adapter/incremental/incremental_strategy_fixtures.py
+  start: 761
+  end: 761
+- path: dbt-bigquery/tests/functional/adapter/incremental/incremental_strategy_fixtures.py
+  start: 778
+  end: 778
+- path: dbt-bigquery/tests/functional/adapter/incremental/test_incremental_microbatch.py
+  start: 65
+  end: 65
+- path: dbt-bigquery/tests/functional/adapter/incremental/test_incremental_microbatch.py
+  start: 80
+  end: 80
+- path: dbt-postgres/src/dbt/adapters/postgres/impl.py
+  start: 179
+  end: 179
+- path: dbt-postgres/src/dbt/include/postgres/macros/materializations/incremental_strategies.sql
+  start: 17
+  end: 17
+- path: dbt-postgres/tests/functional/materializations/test_incremental.py
+  start: 28
+  end: 28
+- path: dbt-postgres/tests/functional/materializations/test_incremental.py
+  start: 32
+  end: 32
+- path: dbt-postgres/tests/functional/materializations/test_incremental.py
+  start: 36
+  end: 36
+- path: dbt-postgres/tests/functional/materializations/test_incremental.py
+  start: 41
+  end: 41
+- path: dbt-postgres/tests/functional/materializations/test_incremental.py
+  start: 47
+  end: 47
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 712
+  end: 712
+- path: dbt-redshift/tests/functional/adapter/incremental/test_incremental_microbatch.py
+  start: 9
+  end: 9
+- path: dbt-redshift/tests/functional/adapter/incremental/test_incremental_strategies.py
+  start: 33
+  end: 33
+- path: dbt-redshift/tests/functional/adapter/incremental/test_incremental_strategies.py
+  start: 37
+  end: 37
+- path: dbt-redshift/tests/functional/adapter/incremental/test_incremental_strategies.py
+  start: 41
+  end: 41
+- path: dbt-redshift/tests/functional/adapter/incremental/test_incremental_strategies.py
+  start: 45
+  end: 45
+- path: dbt-redshift/tests/functional/adapter/incremental/test_incremental_strategies.py
+  start: 51
+  end: 51
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 762
+  end: 762
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+  start: 58
+  end: 58
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+  start: 75
+  end: 75
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+  start: 231
+  end: 231
+- path: dbt-snowflake/tests/functional/adapter/catalog_integrations/test_glue_incremental_quoting.py
+  start: 63
+  end: 63
+- path: dbt-snowflake/tests/functional/adapter/test_incremental_microbatch.py
+  start: 26
+  end: 26
+- path: dbt-snowflake/tests/functional/adapter/test_incremental_microbatch.py
+  start: 31
+  end: 31
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/incremental/incremental.sql
+  start: 27
+  end: 27
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/incremental/strategies.sql
+  start: 78
+  end: 81
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/incremental/validate.sql
+  start: 24
+  end: 24
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/incremental/validate.sql
+  start: 38
+  end: 38
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/incremental/validate.sql
+  start: 44
+  end: 44
+- path: dbt-spark/tests/functional/adapter/incremental_strategies/test_microbatch.py
+  start: 9
+  end: 9
+- path: dbt-tests-adapter/src/dbt/tests/adapter/incremental/test_incremental_microbatch.py
+  start: 23
+  end: 23

@@ -1,0 +1,329 @@
+id: T2
+type: trace
+tool: trace
+question: the Snowflake dynamic table config `immutable_where`, from model config through Python relation config
+  and change detection to the DDL. Cover Python and SQL/Jinja under src/. Leave out tests, documentation, docstrings
+  and comments.
+derivation: grep in dbt-snowflake/src, comments removed
+truth:
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+    start: 163
+    end: 163
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+    start: 854
+    end: 854
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation.py
+    start: 173
+    end: 177
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+    start: 87
+    end: 87
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+    start: 153
+    end: 153
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+    start: 186
+    end: 187
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+    start: 236
+    end: 243
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+    start: 271
+    end: 271
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+    start: 363
+    end: 363
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+    start: 384
+    end: 384
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+    start: 399
+    end: 399
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
+    start: 33
+    end: 34
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
+    start: 39
+    end: 42
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
+    start: 49
+    end: 49
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql
+    start: 57
+    end: 57
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql
+    start: 102
+    end: 102
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+    start: 167
+    end: 167
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+    start: 210
+    end: 210
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql
+    start: 71
+    end: 71
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql
+    start: 117
+    end: 117
+optional:
+- path: dbt-snowflake/.changes/1.12.0.md
+  start: 13
+  end: 13
+- path: dbt-snowflake/.changes/1.12.0.md
+  start: 40
+  end: 40
+- path: dbt-snowflake/.changes/1.12.0/Features-20260124-120510.yaml
+  start: 2
+  end: 2
+- path: dbt-snowflake/.changes/1.12.0/Fixes-20260406-161354.yaml
+  start: 2
+  end: 2
+- path: dbt-snowflake/CHANGELOG.md
+  start: 110
+  end: 110
+- path: dbt-snowflake/CHANGELOG.md
+  start: 137
+  end: 137
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 163
+  end: 163
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 854
+  end: 854
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation.py
+  start: 28
+  end: 28
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation.py
+  start: 173
+  end: 177
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/__init__.py
+  start: 11
+  end: 11
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 66
+  end: 66
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 87
+  end: 87
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 153
+  end: 153
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 186
+  end: 187
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 234
+  end: 243
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 271
+  end: 271
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 318
+  end: 318
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 363
+  end: 363
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 384
+  end: 384
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+  start: 399
+  end: 399
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
+  start: 33
+  end: 34
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
+  start: 38
+  end: 44
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
+  start: 49
+  end: 49
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql
+  start: 57
+  end: 57
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql
+  start: 102
+  end: 102
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+  start: 112
+  end: 112
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+  start: 167
+  end: 167
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+  start: 210
+  end: 210
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql
+  start: 71
+  end: 71
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql
+  start: 117
+  end: 117
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 174
+  end: 175
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 181
+  end: 181
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 187
+  end: 187
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 193
+  end: 193
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 199
+  end: 199
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 205
+  end: 205
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 211
+  end: 212
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 218
+  end: 218
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 224
+  end: 224
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 230
+  end: 230
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 237
+  end: 238
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 245
+  end: 245
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 251
+  end: 251
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 258
+  end: 258
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/models.py
+  start: 276
+  end: 276
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 222
+  end: 223
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 232
+  end: 232
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 247
+  end: 247
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 251
+  end: 266
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 272
+  end: 282
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 286
+  end: 293
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 298
+  end: 301
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 305
+  end: 305
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 311
+  end: 311
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 315
+  end: 316
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 325
+  end: 325
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 345
+  end: 351
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 357
+  end: 357
+- path: dbt-snowflake/tests/functional/relation_tests/dynamic_table_tests/test_configuration_changes.py
+  start: 362
+  end: 362
+- path: dbt-snowflake/tests/unit/test_describe_interactive_table.py
+  start: 291
+  end: 291
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 5
+  end: 5
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 18
+  end: 18
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 35
+  end: 35
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 131
+  end: 135
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 146
+  end: 149
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 158
+  end: 164
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 173
+  end: 185
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 189
+  end: 192
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 197
+  end: 197
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 201
+  end: 203
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 209
+  end: 212
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 217
+  end: 218
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 333
+  end: 333
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 339
+  end: 339
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 365
+  end: 365
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 519
+  end: 519
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 909
+  end: 909
+- path: dbt-snowflake/tests/unit/test_dynamic_table_config.py
+  start: 1135
+  end: 1135
+- path: dbt-snowflake/tests/unit/test_dynamic_table_create_or_alter.py
+  start: 41
+  end: 41

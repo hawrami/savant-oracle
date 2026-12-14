@@ -1,0 +1,168 @@
+id: R7
+type: references
+tool: ask
+question: In dbt-redshift, some behaviour depends on whether the SHOW APIs (datasharing) are in use. List every
+  place under dbt-redshift/src where a decision is made on that condition, whether through the Python method or
+  through the macro that wraps it.
+derivation: grep for the Python method and its macro wrapper; definitions are optional
+truth:
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 285
+    end: 285
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 383
+    end: 383
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 430
+    end: 430
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 573
+    end: 573
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 594
+    end: 594
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 649
+    end: 649
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 701
+    end: 701
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 807
+    end: 807
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 825
+    end: 825
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+    start: 105
+    end: 105
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+    start: 116
+    end: 116
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+    start: 152
+    end: 152
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+    start: 328
+    end: 328
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+    start: 399
+    end: 399
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+    start: 424
+    end: 424
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/adapters/apply_grants.sql
+    start: 34
+    end: 34
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/catalog/by_relation.sql
+    start: 6
+    end: 6
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/catalog/by_schema.sql
+    start: 6
+    end: 6
+optional:
+- path: dbt-redshift/src/dbt/adapters/redshift/connections.py
+  start: 145
+  end: 145
+- path: dbt-redshift/src/dbt/adapters/redshift/connections.py
+  start: 224
+  end: 224
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 236
+  end: 241
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 252
+  end: 252
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 260
+  end: 260
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 271
+  end: 271
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 285
+  end: 285
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 380
+  end: 383
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 430
+  end: 432
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 565
+  end: 565
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 573
+  end: 573
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 594
+  end: 594
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 649
+  end: 649
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 701
+  end: 701
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 807
+  end: 807
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 825
+  end: 825
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+  start: 105
+  end: 105
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+  start: 116
+  end: 116
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+  start: 131
+  end: 131
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+  start: 144
+  end: 144
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+  start: 152
+  end: 152
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+  start: 328
+  end: 328
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+  start: 376
+  end: 377
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+  start: 399
+  end: 399
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters.sql
+  start: 424
+  end: 424
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters/apply_grants.sql
+  start: 34
+  end: 36
+- path: dbt-redshift/src/dbt/include/redshift/macros/catalog/by_relation.sql
+  start: 6
+  end: 6
+- path: dbt-redshift/src/dbt/include/redshift/macros/catalog/by_schema.sql
+  start: 6
+  end: 6
+- path: dbt-redshift/src/dbt/include/redshift/macros/metadata/helpers.sql
+  start: 1
+  end: 2

@@ -1,0 +1,107 @@
+id: C3
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which exported functions and methods defined in pkg/commands/git_commands are never mentioned in any non-test Go
+  code of this repository, apart from function and method definitions with that name? Files ending in _test.go are test code,
+  everything else is not. A mention in an interface counts as a mention. Go by name, and ignore comments and strings. Cite
+  each definition.
+derivation: exported func declarations minus every identifier in non-test files
+truth:
+- what: BranchCommands.GetGraph
+  any:
+  - path: pkg/commands/git_commands/branch.go
+    start: 171
+    end: 171
+- what: BranchCommands.GetCurrentBranchUpstreamDifferenceCount
+  any:
+  - path: pkg/commands/git_commands/branch.go
+    start: 210
+    end: 210
+- what: BranchCommands.GetUpstreamDifferenceCount
+  any:
+  - path: pkg/commands/git_commands/branch.go
+    start: 214
+    end: 214
+- what: CommitCommands.GetCommitMessageFirstLine
+  any:
+  - path: pkg/commands/git_commands/commit.go
+    start: 285
+    end: 285
+- what: GitCommandBuilder.ConfigIf
+  any:
+  - path: pkg/commands/git_commands/git_command_builder.go
+    start: 70
+    end: 70
+- what: GitCommandBuilder.DirIf
+  any:
+  - path: pkg/commands/git_commands/git_command_builder.go
+    start: 86
+    end: 86
+- what: MockRepoPaths
+  any:
+  - path: pkg/commands/git_commands/repo_paths.go
+    start: 98
+    end: 98
+- what: SubmoduleCommands.ForceBulkUpdateCmdObj
+  any:
+  - path: pkg/commands/git_commands/submodule.go
+    start: 423
+    end: 423
+- what: WorkingTreeCommands.RemoveUntrackedDirFiles
+  any:
+  - path: pkg/commands/git_commands/working_tree.go
+    start: 346
+    end: 346
+optional:
+- path: pkg/commands/git_commands/git_command_builder.go
+  start: 70
+  end: 70
+- path: pkg/commands/git_commands/git_command_builder.go
+  start: 86
+  end: 86
+- path: pkg/commands/git_commands/submodule.go
+  start: 423
+  end: 423
+- path: pkg/commands/git_commands/commit.go
+  start: 285
+  end: 285
+- path: pkg/commands/git_commands/branch.go
+  start: 210
+  end: 210
+- path: pkg/commands/git_commands/branch.go
+  start: 171
+  end: 171
+- path: pkg/commands/git_commands/branch_test.go
+  start: 239
+  end: 239
+- path: pkg/commands/git_commands/branch.go
+  start: 214
+  end: 214
+- path: pkg/commands/git_commands/commit_graph_test.go
+  start: 66
+  end: 66
+- path: pkg/commands/git_commands/deps_test.go
+  start: 44
+  end: 44
+- path: pkg/commands/git_commands/pending_patches_test.go
+  start: 26
+  end: 26
+- path: pkg/commands/git_commands/repo_paths.go
+  start: 98
+  end: 98
+- path: pkg/commands/git_commands/status_test.go
+  start: 84
+  end: 84
+- path: pkg/commands/git_commands/status_test.go
+  start: 161
+  end: 161
+- path: pkg/commands/git_commands/status_test.go
+  start: 264
+  end: 264
+- path: pkg/commands/git_commands/submodule_test.go
+  start: 197
+  end: 197
+- path: pkg/commands/git_commands/working_tree.go
+  start: 346
+  end: 346

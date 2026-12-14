@@ -1,0 +1,201 @@
+id: R5
+type: references
+tool: ask
+question: List every definition of, and every call to, the adapter method `build_catalog_relation`, from Jinja and
+  from Python. Only look at files under a package's src/ directory, and ignore the dbt-tests-adapter package, tests
+  and changelogs.
+derivation: grep, comments removed
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 403
+    end: 403
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/get_custom_name/get_custom_database.sql
+    start: 23
+    end: 23
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/helpers/resolve_table_type.sql
+    start: 12
+    end: 12
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql
+    start: 14
+    end: 14
+- any:
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1347
+    end: 1347
+- any:
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1577
+    end: 1577
+- any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql
+    start: 14
+    end: 14
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+    start: 798
+    end: 798
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 271
+    end: 271
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/get_custom_name.sql
+    start: 3
+    end: 5
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/get_custom_name.sql
+    start: 35
+    end: 35
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+    start: 137
+    end: 137
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/merge.sql
+    start: 44
+    end: 44
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/table.sql
+    start: 12
+    end: 12
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql
+    start: 82
+    end: 82
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+    start: 14
+    end: 14
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+    start: 56
+    end: 56
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+    start: 90
+    end: 90
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql
+    start: 17
+    end: 17
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql
+    start: 96
+    end: 96
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+    start: 103
+    end: 103
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+    start: 173
+    end: 173
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+    start: 255
+    end: 255
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+    start: 384
+    end: 384
+optional:
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 403
+  end: 403
+- path: dbt-adapters/src/dbt/include/global_project/macros/get_custom_name/get_custom_database.sql
+  start: 23
+  end: 23
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/helpers/resolve_table_type.sql
+  start: 12
+  end: 12
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql
+  start: 14
+  end: 14
+- path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+  start: 1347
+  end: 1347
+- path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+  start: 1577
+  end: 1577
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql
+  start: 14
+  end: 14
+- path: dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_built_in.py
+  start: 62
+  end: 62
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 798
+  end: 798
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+  start: 271
+  end: 271
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/get_custom_name.sql
+  start: 3
+  end: 5
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/get_custom_name.sql
+  start: 35
+  end: 35
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+  start: 137
+  end: 137
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/merge.sql
+  start: 44
+  end: 44
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/table.sql
+  start: 12
+  end: 12
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql
+  start: 82
+  end: 82
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+  start: 14
+  end: 14
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+  start: 56
+  end: 56
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+  start: 90
+  end: 90
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql
+  start: 17
+  end: 17
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql
+  start: 96
+  end: 96
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+  start: 103
+  end: 103
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+  start: 173
+  end: 173
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+  start: 255
+  end: 255
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+  start: 384
+  end: 384

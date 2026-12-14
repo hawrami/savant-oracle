@@ -1,0 +1,283 @@
+id: C5
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which exported functions and methods defined in pkg/gocui are never mentioned in any non-test Go code of this repository,
+  apart from function and method definitions with that name? Files ending in _test.go are test code, everything else is not.
+  A mention in an interface counts as a mention. Go by name, and ignore comments and strings. Cite each definition.
+derivation: exported func declarations minus every identifier in non-test files
+truth:
+- what: GetRGBColor
+  any:
+  - path: pkg/gocui/attribute.go
+    start: 115
+    end: 115
+- what: Gui.SetViewOnBottom
+  any:
+  - path: pkg/gocui/gui.go
+    start: 572
+    end: 572
+- what: Gui.ViewPosition
+  any:
+  - path: pkg/gocui/gui.go
+    start: 679
+    end: 679
+- what: Gui.DeleteView
+  any:
+  - path: pkg/gocui/gui.go
+    start: 692
+    end: 692
+- what: Gui.DeleteViewKeybindings
+  any:
+  - path: pkg/gocui/gui.go
+    start: 747
+    end: 747
+- what: Gui.ForceLayoutAndRedraw
+  any:
+  - path: pkg/gocui/gui.go
+    start: 1752
+    end: 1752
+- what: NewFakeTask
+  any:
+  - path: pkg/gocui/task.go
+    start: 70
+    end: 70
+- what: NewTcellResizeEventWrapper
+  any:
+  - path: pkg/gocui/tcell_driver.go
+    start: 281
+    end: 281
+- what: View.CursorX
+  any:
+  - path: pkg/gocui/view.go
+    start: 1201
+    end: 1201
+- what: View.CursorY
+  any:
+  - path: pkg/gocui/view.go
+    start: 1205
+    end: 1205
+- what: View.WritePos
+  any:
+  - path: pkg/gocui/view.go
+    start: 1263
+    end: 1263
+- what: View.ReadPos
+  any:
+  - path: pkg/gocui/view.go
+    start: 1283
+    end: 1283
+- what: View.Rewind
+  any:
+  - path: pkg/gocui/view.go
+    start: 1859
+    end: 1859
+- what: View.IsTainted
+  any:
+  - path: pkg/gocui/view.go
+    start: 2072
+    end: 2072
+- what: View.ViewBuffer
+  any:
+  - path: pkg/gocui/view.go
+    start: 2586
+    end: 2586
+optional:
+- path: pkg/gocui/mouse_capture_test.go
+  start: 50
+  end: 50
+- path: pkg/gocui/mouse_capture_test.go
+  start: 60
+  end: 60
+- path: pkg/gocui/view.go
+  start: 1201
+  end: 1201
+- path: pkg/gocui/modified_click_test.go
+  start: 37
+  end: 37
+- path: pkg/gocui/modified_click_test.go
+  start: 44
+  end: 44
+- path: pkg/gocui/mouse_capture_test.go
+  start: 51
+  end: 51
+- path: pkg/gocui/mouse_capture_test.go
+  start: 61
+  end: 61
+- path: pkg/gocui/view.go
+  start: 1205
+  end: 1205
+- path: pkg/gocui/gui.go
+  start: 692
+  end: 692
+- path: pkg/gocui/mouse_capture_test.go
+  start: 162
+  end: 162
+- path: pkg/gocui/gui.go
+  start: 747
+  end: 747
+- path: pkg/gocui/gui.go
+  start: 1752
+  end: 1752
+- path: pkg/gocui/attribute.go
+  start: 115
+  end: 115
+- path: pkg/gocui/flush_test.go
+  start: 58
+  end: 58
+- path: pkg/gocui/flush_test.go
+  start: 59
+  end: 59
+- path: pkg/gocui/flush_test.go
+  start: 64
+  end: 64
+- path: pkg/gocui/flush_test.go
+  start: 65
+  end: 65
+- path: pkg/gocui/flush_test.go
+  start: 70
+  end: 70
+- path: pkg/gocui/flush_test.go
+  start: 71
+  end: 71
+- path: pkg/gocui/flush_test.go
+  start: 114
+  end: 114
+- path: pkg/gocui/flush_test.go
+  start: 116
+  end: 116
+- path: pkg/gocui/flush_test.go
+  start: 131
+  end: 131
+- path: pkg/gocui/flush_test.go
+  start: 153
+  end: 153
+- path: pkg/gocui/flush_test.go
+  start: 154
+  end: 154
+- path: pkg/gocui/flush_test.go
+  start: 174
+  end: 174
+- path: pkg/gocui/flush_test.go
+  start: 175
+  end: 175
+- path: pkg/gocui/flush_test.go
+  start: 247
+  end: 247
+- path: pkg/gocui/flush_test.go
+  start: 248
+  end: 248
+- path: pkg/gocui/flush_test.go
+  start: 295
+  end: 295
+- path: pkg/gocui/flush_test.go
+  start: 296
+  end: 296
+- path: pkg/gocui/flush_test.go
+  start: 297
+  end: 297
+- path: pkg/gocui/view.go
+  start: 2072
+  end: 2072
+- path: pkg/commands/git_commands/sync_test.go
+  start: 111
+  end: 111
+- path: pkg/commands/git_commands/sync_test.go
+  start: 157
+  end: 157
+- path: pkg/commands/oscommands/cmd_obj_runner_test.go
+  start: 129
+  end: 129
+- path: pkg/commands/oscommands/cmd_obj_test.go
+  start: 61
+  end: 61
+- path: pkg/gocui/task.go
+  start: 70
+  end: 70
+- path: pkg/tasks/async_handler_test.go
+  start: 17
+  end: 17
+- path: pkg/tasks/tasks_test.go
+  start: 34
+  end: 34
+- path: pkg/tasks/tasks_test.go
+  start: 107
+  end: 107
+- path: pkg/tasks/tasks_test.go
+  start: 173
+  end: 173
+- path: pkg/tasks/tasks_test.go
+  start: 247
+  end: 247
+- path: pkg/tasks/tasks_test.go
+  start: 312
+  end: 312
+- path: pkg/tasks/tasks_test.go
+  start: 369
+  end: 369
+- path: pkg/tasks/tasks_test.go
+  start: 442
+  end: 442
+- path: pkg/tasks/tasks_test.go
+  start: 500
+  end: 500
+- path: pkg/tasks/tasks_test.go
+  start: 542
+  end: 542
+- path: pkg/tasks/tasks_test.go
+  start: 597
+  end: 597
+- path: pkg/tasks/tasks_test.go
+  start: 656
+  end: 656
+- path: pkg/tasks/tasks_test.go
+  start: 704
+  end: 704
+- path: pkg/tasks/tasks_test.go
+  start: 795
+  end: 795
+- path: pkg/tasks/tasks_test.go
+  start: 854
+  end: 854
+- path: pkg/tasks/tasks_test.go
+  start: 906
+  end: 906
+- path: pkg/tasks/tasks_test.go
+  start: 945
+  end: 945
+- path: pkg/tasks/tasks_test.go
+  start: 977
+  end: 977
+- path: pkg/tasks/tasks_test.go
+  start: 1005
+  end: 1005
+- path: pkg/tasks/tasks_test.go
+  start: 1049
+  end: 1049
+- path: pkg/tasks/tasks_test.go
+  start: 1090
+  end: 1090
+- path: pkg/tasks/tasks_test.go
+  start: 1128
+  end: 1128
+- path: pkg/gocui/tcell_driver.go
+  start: 281
+  end: 281
+- path: pkg/gocui/view.go
+  start: 1283
+  end: 1283
+- path: pkg/gocui/view.go
+  start: 1859
+  end: 1859
+- path: pkg/gocui/gui.go
+  start: 572
+  end: 572
+- path: pkg/gocui/view.go
+  start: 2586
+  end: 2586
+- path: pkg/gocui/gui.go
+  start: 679
+  end: 679
+- path: pkg/gocui/view.go
+  start: 1263
+  end: 1263

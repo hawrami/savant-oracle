@@ -1,0 +1,234 @@
+id: C2
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which fields of the user configuration structs in pkg/config/user_config.go are never mentioned in any Go code outside
+  the pkg/config directory? Go by name, and ignore comments and strings. Cite each field's declaration.
+derivation: struct fields minus identifiers in Go files outside pkg/config
+truth:
+- what: GuiConfig.LightTheme
+  any:
+  - path: pkg/config/user_config.go
+    start: 150
+    end: 150
+- what: KeybindingUniversalConfig.QuitAlt1
+  any:
+  - path: pkg/config/user_config.go
+    start: 488
+    end: 488
+- what: KeybindingUniversalConfig.PrevItemAlt
+  any:
+  - path: pkg/config/user_config.go
+    start: 496
+    end: 496
+- what: KeybindingUniversalConfig.NextItemAlt
+  any:
+  - path: pkg/config/user_config.go
+    start: 498
+    end: 498
+- what: KeybindingUniversalConfig.GotoTopAlt
+  any:
+  - path: pkg/config/user_config.go
+    start: 506
+    end: 506
+- what: KeybindingUniversalConfig.GotoBottomAlt
+  any:
+  - path: pkg/config/user_config.go
+    start: 508
+    end: 508
+- what: KeybindingUniversalConfig.PrevBlockAlt
+  any:
+  - path: pkg/config/user_config.go
+    start: 515
+    end: 515
+- what: KeybindingUniversalConfig.NextBlockAlt
+  any:
+  - path: pkg/config/user_config.go
+    start: 517
+    end: 517
+- what: KeybindingUniversalConfig.ConfirmInEditorAlt
+  any:
+  - path: pkg/config/user_config.go
+    start: 542
+    end: 542
+- what: KeybindingUniversalConfig.ScrollUpMainAlt1
+  any:
+  - path: pkg/config/user_config.go
+    start: 551
+    end: 551
+- what: KeybindingUniversalConfig.ScrollDownMainAlt1
+  any:
+  - path: pkg/config/user_config.go
+    start: 553
+    end: 553
+- what: KeybindingUniversalConfig.ScrollUpMainAlt2
+  any:
+  - path: pkg/config/user_config.go
+    start: 555
+    end: 555
+- what: KeybindingUniversalConfig.ScrollDownMainAlt2
+  any:
+  - path: pkg/config/user_config.go
+    start: 557
+    end: 557
+- what: KeybindingUniversalConfig.DiffingMenuAlt
+  any:
+  - path: pkg/config/user_config.go
+    start: 575
+    end: 575
+- what: OSConfig.SuspendOnEdit
+  any:
+  - path: pkg/config/user_config.go
+    start: 720
+    end: 720
+optional:
+- path: pkg/config/user_config.go
+  start: 542
+  end: 542
+- path: pkg/config/user_config.go
+  start: 868
+  end: 868
+- path: pkg/config/user_config.go
+  start: 1072
+  end: 1072
+- path: pkg/config/user_config.go
+  start: 575
+  end: 575
+- path: pkg/config/user_config.go
+  start: 873
+  end: 873
+- path: pkg/config/user_config.go
+  start: 1101
+  end: 1101
+- path: pkg/config/user_config.go
+  start: 508
+  end: 508
+- path: pkg/config/user_config.go
+  start: 863
+  end: 863
+- path: pkg/config/user_config.go
+  start: 1043
+  end: 1043
+- path: pkg/config/user_config.go
+  start: 506
+  end: 506
+- path: pkg/config/user_config.go
+  start: 862
+  end: 862
+- path: pkg/config/user_config.go
+  start: 1042
+  end: 1042
+- path: pkg/config/theme_config.go
+  start: 20
+  end: 20
+- path: pkg/config/theme_config_test.go
+  start: 24
+  end: 24
+- path: pkg/config/theme_config_test.go
+  start: 85
+  end: 85
+- path: pkg/config/user_config.go
+  start: 150
+  end: 150
+- path: pkg/config/user_config.go
+  start: 517
+  end: 517
+- path: pkg/config/user_config.go
+  start: 865
+  end: 865
+- path: pkg/config/user_config.go
+  start: 1050
+  end: 1050
+- path: pkg/config/user_config.go
+  start: 498
+  end: 498
+- path: pkg/config/user_config.go
+  start: 861
+  end: 861
+- path: pkg/config/user_config.go
+  start: 1035
+  end: 1035
+- path: pkg/config/user_config.go
+  start: 515
+  end: 515
+- path: pkg/config/user_config.go
+  start: 864
+  end: 864
+- path: pkg/config/user_config.go
+  start: 1049
+  end: 1049
+- path: pkg/config/user_config.go
+  start: 496
+  end: 496
+- path: pkg/config/user_config.go
+  start: 860
+  end: 860
+- path: pkg/config/user_config.go
+  start: 1034
+  end: 1034
+- path: pkg/config/keybinding_test.go
+  start: 182
+  end: 182
+- path: pkg/config/user_config.go
+  start: 488
+  end: 488
+- path: pkg/config/user_config.go
+  start: 859
+  end: 859
+- path: pkg/config/user_config.go
+  start: 1027
+  end: 1027
+- path: pkg/config/user_config.go
+  start: 553
+  end: 553
+- path: pkg/config/user_config.go
+  start: 871
+  end: 871
+- path: pkg/config/user_config.go
+  start: 1082
+  end: 1082
+- path: pkg/config/user_config.go
+  start: 557
+  end: 557
+- path: pkg/config/user_config.go
+  start: 872
+  end: 872
+- path: pkg/config/user_config.go
+  start: 1084
+  end: 1084
+- path: pkg/config/user_config.go
+  start: 551
+  end: 551
+- path: pkg/config/user_config.go
+  start: 869
+  end: 869
+- path: pkg/config/user_config.go
+  start: 1081
+  end: 1081
+- path: pkg/config/user_config.go
+  start: 555
+  end: 555
+- path: pkg/config/user_config.go
+  start: 870
+  end: 870
+- path: pkg/config/user_config.go
+  start: 1083
+  end: 1083
+- path: pkg/config/editor_presets.go
+  start: 197
+  end: 197
+- path: pkg/config/editor_presets.go
+  start: 198
+  end: 198
+- path: pkg/config/editor_presets_test.go
+  start: 57
+  end: 57
+- path: pkg/config/editor_presets_test.go
+  start: 70
+  end: 70
+- path: pkg/config/editor_presets_test.go
+  start: 83
+  end: 83
+- path: pkg/config/user_config.go
+  start: 720
+  end: 720

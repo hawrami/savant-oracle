@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "savant-oracle": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--no-dev", "--project", "${CLAUDE_PLUGIN_ROOT}", "savant-oracle"],
+      "env": { "SUBQ_API_KEY": "${SUBQ_API_KEY}" }
+    }
+  }
+}

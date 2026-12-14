@@ -1,0 +1,90 @@
+id: W1
+type: whole-repo
+tool: ask
+question: Adapter classes expose Python methods to Jinja with the `@available` decorator family (`@available`, `@available.parse`,
+  `@available.parse_none`, ...). Which of these exposed methods are never called as `adapter.<method>(...)` in any
+  .sql file in the repository? Cite each method's definition (if several classes expose the same uncalled method,
+  cite each).
+derivation: AST scan for @available methods minus adapter.<name> in all .sql files
+truth:
+- what: BaseAdapter.cache_renamed
+  any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 736
+    end: 736
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 735
+    end: 735
+- what: BaseAdapter.get_columns_in_table
+  any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 858
+    end: 858
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 857
+    end: 857
+- what: BaseAdapter.already_exists
+  any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1151
+    end: 1151
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1150
+    end: 1150
+- what: BaseAdapter.create_schema
+  any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1165
+    end: 1165
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1164
+    end: 1164
+- what: SQLAdapter.run_sql_for_tests
+  any:
+  - path: dbt-adapters/src/dbt/adapters/sql/impl.py
+    start: 270
+    end: 270
+  - path: dbt-adapters/src/dbt/adapters/sql/impl.py
+    start: 266
+    end: 266
+- what: AthenaAdapter.get_glue_table
+  any:
+  - path: dbt-athena/src/dbt/adapters/athena/impl.py
+    start: 450
+    end: 450
+  - path: dbt-athena/src/dbt/adapters/athena/impl.py
+    start: 449
+    end: 449
+- what: AthenaAdapter.get_glue_table_location
+  any:
+  - path: dbt-athena/src/dbt/adapters/athena/impl.py
+    start: 492
+    end: 492
+  - path: dbt-athena/src/dbt/adapters/athena/impl.py
+    start: 491
+    end: 491
+- what: BigQueryAdapter.get_common_options
+  any:
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1292
+    end: 1292
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1291
+    end: 1291
+- what: BigQueryAdapter.get_bq_table
+  any:
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1368
+    end: 1368
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1367
+    end: 1367
+- what: BigQueryAdapter.run_sql_for_tests
+  any:
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1475
+    end: 1475
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1474
+    end: 1474
+optional: []

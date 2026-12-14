@@ -1,0 +1,133 @@
+diff --git a/dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/incremental.sql b/dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/incremental.sql
+index 725bc45..a98b8ad 100644
+--- a/dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/incremental.sql
++++ b/dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/incremental.sql
+@@ -59,7 +59,7 @@
+ 
+     {#-- Get the incremental_strategy, the macro to use for the strategy, and build the sql --#}
+     {% set incremental_predicates = config.get('predicates', none) or config.get('incremental_predicates', none) %}
+-    {% set strategy_arg_dict = ({'target_relation': target_relation, 'temp_relation': temp_relation, 'unique_key': unique_key, 'dest_columns': dest_columns, 'incremental_predicates': incremental_predicates }) %}
++    {% set strategy_arg_dict = ({'target_relation': target_relation, 'temp_relation': temp_relation, 'unique_key': unique_key, 'dest_columns': dest_columns, 'predicates': incremental_predicates }) %}
+     {% set build_sql = strategy_sql_macro_func(strategy_arg_dict) %}
+ 
+   {% endif %}
+diff --git a/dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql b/dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+index a943515..ad378a3 100644
+--- a/dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
++++ b/dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+@@ -184,6 +184,6 @@
+         "row_changed": row_changed_expr,
+         "scd_id": scd_id_expr,
+         "invalidate_hard_deletes": invalidate_hard_deletes,
+-        "hard_deletes": hard_deletes
++        "hard_delete": hard_deletes
+     }) %}
+ {% endmacro %}
+diff --git a/dbt-athena/src/dbt/adapters/athena/impl.py b/dbt-athena/src/dbt/adapters/athena/impl.py
+index 389fd1b..58a92ec 100755
+--- a/dbt-athena/src/dbt/adapters/athena/impl.py
++++ b/dbt-athena/src/dbt/adapters/athena/impl.py
+@@ -1700,7 +1700,7 @@ class AthenaAdapter(SQLAdapter):
+             cursor = self._run_query(sql)
+         except AthenaError as e:
+             if "TOO_MANY_OPEN_PARTITIONS" in str(e):
+-                return "TOO_MANY_OPEN_PARTITIONS"
++                return "TOO_MANY_PARTITIONS"
+             raise e
+         return f'{{"rowcount":{cursor.rowcount},"data_scanned_in_bytes":{cursor.data_scanned_in_bytes}}}'
+ 
+diff --git a/dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql b/dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql
+index e4c22b7..b0c6fc1 100644
+--- a/dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql
++++ b/dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql
+@@ -103,7 +103,7 @@
+           'partitioned_by': partitioned_by,
+           'bucketed_by': bucketed_by,
+           'write_compression': write_compression,
+-          'bucket_count': bucket_count,
++          'buckets': bucket_count,
+           'field_delimiter': field_delimiter,
+           'spark_ctas': spark_ctas
+         }
+diff --git a/dbt-bigquery/src/dbt/adapters/bigquery/impl.py b/dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+index 162949f..97c611d 100644
+--- a/dbt-bigquery/src/dbt/adapters/bigquery/impl.py
++++ b/dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+@@ -1336,8 +1336,8 @@ class BigQueryAdapter(BaseAdapter):
+                 and config.get("partition_by") is not None
+             ):
+                 opts["require_partition_filter"] = config.get("require_partition_filter")
+-            if config.get("partition_expiration_days") is not None:
+-                opts["partition_expiration_days"] = config.get("partition_expiration_days")
++            if config.get("partition_expiration") is not None:
++                opts["partition_expiration_days"] = config.get("partition_expiration")
+ 
+             if config.get("enable_change_history") is not None:
+                 opts["enable_change_history"] = config.get("enable_change_history")
+diff --git a/dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/microbatch.sql b/dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/microbatch.sql
+index d4c4b74..bdc4439 100644
+--- a/dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/microbatch.sql
++++ b/dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/microbatch.sql
+@@ -21,7 +21,7 @@
+       tmp_relation, target_relation, sql, unique_key, partition_by, partitions, dest_columns, tmp_relation_exists, copy_partitions
+ ) %}
+     {% set build_sql = bq_insert_overwrite_sql(
+-        tmp_relation, target_relation, sql, unique_key, partition_by, partitions, dest_columns, tmp_relation_exists, copy_partitions
++        tmp_relation, target_relation, sql, unique_key, partitions, partition_by, dest_columns, tmp_relation_exists, copy_partitions
+     ) %}
+ 
+     {{ return(build_sql) }}
+diff --git a/dbt-redshift/src/dbt/adapters/redshift/impl.py b/dbt-redshift/src/dbt/adapters/redshift/impl.py
+index 0b3056a..66a8e3f 100644
+--- a/dbt-redshift/src/dbt/adapters/redshift/impl.py
++++ b/dbt-redshift/src/dbt/adapters/redshift/impl.py
+@@ -113,8 +113,8 @@ CATALOG_COLUMNS = [
+     "table_type",
+     "table_comment",
+     "table_owner",
+-    "column_name",
+     "column_index",
++    "column_name",
+     "column_type",
+     "column_comment",
+ ]
+diff --git a/dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/describe.sql b/dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/describe.sql
+index 09c9c7c..87f2652 100644
+--- a/dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/describe.sql
++++ b/dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/describe.sql
+@@ -33,7 +33,7 @@
+         SELECT
+             a.attname as column,
+             a.attisdistkey as is_dist_key,
+-            a.attsortkeyord as sort_key_position
++            a.attsortkeyord as sort_key_pos
+         FROM pg_class c
+         JOIN pg_namespace n ON n.oid = c.relnamespace
+         JOIN pg_attribute a ON a.attrelid = c.oid
+diff --git a/dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py b/dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+index c5100ee..13b50e1 100644
+--- a/dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
++++ b/dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py
+@@ -227,7 +227,7 @@ class SnowflakeDynamicTableConfig(SnowflakeRelationConfigBase):
+     def parse_relation_results(cls, relation_results: RelationResults) -> Dict[str, Any]:
+         dynamic_table: "agate.Row" = relation_results["dynamic_table"].rows[0]
+ 
+-        init_warehouse = dynamic_table.get("initialization_warehouse")
++        init_warehouse = dynamic_table.get("snowflake_initialization_warehouse")
+         if init_warehouse is not None:
+             init_warehouse = _absent_to_none(str(init_warehouse))
+ 
+diff --git a/dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql b/dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
+index e5ab269..80da938 100644
+--- a/dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
++++ b/dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/alter.sql
+@@ -19,8 +19,8 @@
+             'dynamic',
+             existing_relation,
+             target_lag,
+-            snowflake_warehouse,
+             snowflake_initialization_warehouse,
++            snowflake_warehouse,
+             scheduler
+         ) -}}
+         {%- set has_prior_set_changes = snowflake__target_lag_warehouse_alter_active(

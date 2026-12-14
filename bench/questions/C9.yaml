@@ -1,0 +1,109 @@
+id: C9
+type: whole-repo
+tool: ask
+repo: confirm
+question: Integration tests under pkg/integration/tests each have a Description. Which tests have exactly the same Description
+  as another test? Cite the Description line of every such test.
+derivation: Description literals grouped by text
+truth:
+- what: commit/commit_with_non_matching_branch_name.go
+  any:
+  - path: pkg/integration/tests/commit/commit_with_non_matching_branch_name.go
+    start: 9
+    end: 9
+- what: commit/commit_with_prefix.go
+  any:
+  - path: pkg/integration/tests/commit/commit_with_prefix.go
+    start: 9
+    end: 9
+- what: commit/commit_switch_to_editor.go
+  any:
+  - path: pkg/integration/tests/commit/commit_switch_to_editor.go
+    start: 9
+    end: 9
+- what: commit/commit_switch_to_editor_skip_hooks.go
+  any:
+  - path: pkg/integration/tests/commit/commit_switch_to_editor_skip_hooks.go
+    start: 9
+    end: 9
+- what: undo/undo_checkout_and_drop.go
+  any:
+  - path: pkg/integration/tests/undo/undo_checkout_and_drop.go
+    start: 9
+    end: 9
+- what: undo/undo_drop.go
+  any:
+  - path: pkg/integration/tests/undo/undo_drop.go
+    start: 9
+    end: 9
+- what: worktree/fast_forward_worktree_branch.go
+  any:
+  - path: pkg/integration/tests/worktree/fast_forward_worktree_branch.go
+    start: 9
+    end: 9
+- what: worktree/fast_forward_worktree_branch_should_not_pollute_current_worktree.go
+  any:
+  - path: pkg/integration/tests/worktree/fast_forward_worktree_branch_should_not_pollute_current_worktree.go
+    start: 9
+    end: 9
+- what: filter_by_path/select_file.go
+  any:
+  - path: pkg/integration/tests/filter_by_path/select_file.go
+    start: 9
+    end: 9
+- what: filter_by_path/type_file.go
+  any:
+  - path: pkg/integration/tests/filter_by_path/type_file.go
+    start: 9
+    end: 9
+- what: demo/bisect.go
+  any:
+  - path: pkg/integration/tests/demo/bisect.go
+    start: 9
+    end: 9
+- what: demo/interactive_rebase.go
+  any:
+  - path: pkg/integration/tests/demo/interactive_rebase.go
+    start: 9
+    end: 9
+- what: branch/new_branch_from_remote_tracking_different_name.go
+  any:
+  - path: pkg/integration/tests/branch/new_branch_from_remote_tracking_different_name.go
+    start: 9
+    end: 9
+- what: branch/new_branch_from_remote_tracking_same_name.go
+  any:
+  - path: pkg/integration/tests/branch/new_branch_from_remote_tracking_same_name.go
+    start: 9
+    end: 9
+- what: commit/commit.go
+  any:
+  - path: pkg/integration/tests/commit/commit.go
+    start: 9
+    end: 9
+- what: commit/reword.go
+  any:
+  - path: pkg/integration/tests/commit/reword.go
+    start: 9
+    end: 9
+- what: stash/stash_and_keep_index.go
+  any:
+  - path: pkg/integration/tests/stash/stash_and_keep_index.go
+    start: 9
+    end: 9
+- what: stash/stash_staged.go
+  any:
+  - path: pkg/integration/tests/stash/stash_staged.go
+    start: 9
+    end: 9
+- what: diff/copy_to_clipboard.go
+  any:
+  - path: pkg/integration/tests/diff/copy_to_clipboard.go
+    start: 18
+    end: 18
+- what: file/copy_menu.go
+  any:
+  - path: pkg/integration/tests/file/copy_menu.go
+    start: 18
+    end: 18
+optional: []

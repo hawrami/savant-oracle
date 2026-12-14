@@ -1,0 +1,119 @@
+id: C4
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which exported functions and methods defined in pkg/utils are never mentioned in any non-test Go code of this repository,
+  apart from function and method definitions with that name? Files ending in _test.go are test code, everything else is not.
+  A mention in an interface counts as a mention. Go by name, and ignore comments and strings. Cite each definition.
+derivation: exported func declarations minus every identifier in non-test files
+truth:
+- what: SafeTruncate
+  any:
+  - path: pkg/utils/formatting.go
+    start: 251
+    end: 251
+- what: NextIndex
+  any:
+  - path: pkg/utils/slice.go
+    start: 6
+    end: 6
+- what: PrevIndex
+  any:
+  - path: pkg/utils/slice.go
+    start: 16
+    end: 16
+- what: NextIntInCycle
+  any:
+  - path: pkg/utils/slice.go
+    start: 27
+    end: 27
+- what: PrevIntInCycle
+  any:
+  - path: pkg/utils/slice.go
+    start: 40
+    end: 40
+- what: MuiltiGroupBy
+  any:
+  - path: pkg/utils/slice.go
+    start: 82
+    end: 82
+- what: Shift
+  any:
+  - path: pkg/utils/slice.go
+    start: 175
+    end: 175
+- what: ThreadSafeMap.Has
+  any:
+  - path: pkg/utils/thread_safe_map.go
+    start: 84
+    end: 84
+- what: GetProjectRoot
+  any:
+  - path: pkg/utils/utils.go
+    start: 19
+    end: 19
+- what: AsJson
+  any:
+  - path: pkg/utils/utils.go
+    start: 34
+    end: 34
+- what: StackTrace
+  any:
+  - path: pkg/utils/utils.go
+    start: 100
+    end: 100
+optional:
+- path: pkg/utils/utils.go
+  start: 34
+  end: 34
+- path: pkg/utils/utils_test.go
+  start: 16
+  end: 16
+- path: pkg/utils/utils.go
+  start: 19
+  end: 19
+- path: pkg/utils/thread_safe_map.go
+  start: 84
+  end: 84
+- path: pkg/utils/thread_safe_map_test.go
+  start: 18
+  end: 18
+- path: pkg/utils/thread_safe_map_test.go
+  start: 22
+  end: 22
+- path: pkg/utils/thread_safe_map_test.go
+  start: 36
+  end: 36
+- path: pkg/utils/slice.go
+  start: 82
+  end: 82
+- path: pkg/utils/slice.go
+  start: 6
+  end: 6
+- path: pkg/utils/slice_test.go
+  start: 53
+  end: 53
+- path: pkg/utils/slice.go
+  start: 27
+  end: 27
+- path: pkg/utils/slice.go
+  start: 16
+  end: 16
+- path: pkg/utils/slice_test.go
+  start: 96
+  end: 96
+- path: pkg/utils/slice.go
+  start: 40
+  end: 40
+- path: pkg/utils/formatting.go
+  start: 251
+  end: 251
+- path: pkg/utils/utils_test.go
+  start: 58
+  end: 58
+- path: pkg/utils/slice.go
+  start: 175
+  end: 175
+- path: pkg/utils/utils.go
+  start: 100
+  end: 100

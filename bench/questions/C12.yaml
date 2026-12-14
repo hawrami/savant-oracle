@@ -1,0 +1,91 @@
+id: C12
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which directories under pkg/, outside pkg/integration, directly contain Go files but no file ending in _test.go?
+  Cite the package line of any Go file in each such directory.
+derivation: file listing
+truth:
+- what: pkg/app/daemon
+  any:
+  - path: pkg/app/daemon/daemon.go
+    start: 1
+    end: 330
+  - path: pkg/app/daemon/rebase.go
+    start: 1
+    end: 47
+- what: pkg/app/types
+  any:
+  - path: pkg/app/types/types.go
+    start: 1
+    end: 61
+- what: pkg/common
+  any:
+  - path: pkg/common/common.go
+    start: 1
+    end: 29
+  - path: pkg/common/dummies.go
+    start: 1
+    end: 32
+- what: pkg/constants
+  any:
+  - path: pkg/constants/links.go
+    start: 1
+    end: 38
+- what: pkg/deadlocktest
+  any:
+  - path: pkg/deadlocktest/deadlocktest.go
+    start: 1
+    end: 24
+- what: pkg/env
+  any:
+  - path: pkg/env/env.go
+    start: 1
+    end: 60
+- what: pkg/fakes
+  any:
+  - path: pkg/fakes/log.go
+    start: 1
+    end: 40
+- what: pkg/gui/context/traits
+  any:
+  - path: pkg/gui/context/traits/list_cursor.go
+    start: 1
+    end: 186
+- what: pkg/gui/modes/cherrypicking
+  any:
+  - path: pkg/gui/modes/cherrypicking/cherry_picking.go
+    start: 1
+    end: 65
+- what: pkg/gui/modes/diffing
+  any:
+  - path: pkg/gui/modes/diffing/diffing.go
+    start: 1
+    end: 28
+- what: pkg/gui/modes/marked_base_commit
+  any:
+  - path: pkg/gui/modes/marked_base_commit/marked_base_commit.go
+    start: 1
+    end: 25
+- what: pkg/gui/popup
+  any:
+  - path: pkg/gui/popup/popup_handler.go
+    start: 1
+    end: 136
+- what: pkg/logs
+  any:
+  - path: pkg/logs/logs.go
+    start: 1
+    end: 74
+- what: pkg/logs/tail
+  any:
+  - path: pkg/logs/tail/logs_default.go
+    start: 1
+    end: 30
+  - path: pkg/logs/tail/logs_windows.go
+    start: 1
+    end: 73
+  - path: pkg/logs/tail/tail.go
+    start: 1
+    end: 30
+optional: []

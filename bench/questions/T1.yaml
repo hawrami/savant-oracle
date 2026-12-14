@@ -1,0 +1,156 @@
+id: T1
+type: trace
+tool: trace
+question: the Redshift materialized view setting `auto_refresh`, from the user's model config to the DDL that is
+  executed, including where it is compared with the live view and where it changes spelling. Cover Python and SQL/Jinja
+  under src/. Leave out tests, documentation, docstrings and comments.
+derivation: grep for both spellings in dbt-redshift/src, comments removed
+truth:
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 150
+    end: 150
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/relation.py
+    start: 108
+    end: 111
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+    start: 65
+    end: 65
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+    start: 114
+    end: 114
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+    start: 140
+    end: 142
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+    start: 202
+    end: 205
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+    start: 302
+    end: 302
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+    start: 308
+    end: 308
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+    start: 320
+    end: 320
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/alter.sql
+    start: 18
+    end: 22
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/create.sql
+    start: 10
+    end: 10
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/describe.sql
+    start: 14
+    end: 14
+optional:
+- path: dbt-redshift/.claude/skills/redshift-development.md
+  start: 218
+  end: 218
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 150
+  end: 150
+- path: dbt-redshift/src/dbt/adapters/redshift/relation.py
+  start: 17
+  end: 17
+- path: dbt-redshift/src/dbt/adapters/redshift/relation.py
+  start: 108
+  end: 111
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/__init__.py
+  start: 11
+  end: 11
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 52
+  end: 52
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 65
+  end: 65
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 114
+  end: 114
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 135
+  end: 135
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 140
+  end: 142
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 171
+  end: 171
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 202
+  end: 205
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 290
+  end: 290
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 302
+  end: 302
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 308
+  end: 308
+- path: dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py
+  start: 320
+  end: 320
+- path: dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/alter.sql
+  start: 18
+  end: 22
+- path: dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/create.sql
+  start: 10
+  end: 10
+- path: dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/describe.sql
+  start: 14
+  end: 14
+- path: dbt-redshift/tests/functional/adapter/materialized_view_tests/test_materialized_views.py
+  start: 24
+  end: 24
+- path: dbt-redshift/tests/functional/adapter/materialized_view_tests/test_materialized_views.py
+  start: 100
+  end: 100
+- path: dbt-redshift/tests/functional/adapter/materialized_view_tests/test_materialized_views.py
+  start: 107
+  end: 107
+- path: dbt-redshift/tests/functional/adapter/materialized_view_tests/test_materialized_views.py
+  start: 113
+  end: 113
+- path: dbt-redshift/tests/functional/adapter/materialized_view_tests/test_materialized_views.py
+  start: 119
+  end: 119
+- path: dbt-redshift/tests/functional/adapter/materialized_view_tests/test_materialized_views.py
+  start: 124
+  end: 124
+- path: dbt-redshift/tests/functional/adapter/materialized_view_tests/test_materialized_views.py
+  start: 128
+  end: 128
+- path: dbt-redshift/tests/functional/adapter/materialized_view_tests/utils.py
+  start: 61
+  end: 64
+- path: dbt-redshift/tests/unit/test_materialized_view.py
+  start: 20
+  end: 23
+- path: dbt-redshift/tests/unit/test_materialized_view.py
+  start: 39
+  end: 39
+- path: dbt-redshift/tests/unit/test_materialized_view.py
+  start: 54
+  end: 54
+- path: dbt-redshift/tests/unit/test_materialized_view.py
+  start: 69
+  end: 69
+- path: dbt-redshift/tests/unit/test_materialized_view.py
+  start: 122
+  end: 122
+- path: dbt-redshift/tests/unit/test_materialized_view.py
+  start: 145
+  end: 145

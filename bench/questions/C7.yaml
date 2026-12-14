@@ -1,0 +1,240 @@
+id: C7
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which exported methods of the `*Helper` types in pkg/gui/controllers/helpers are mentioned again in the file that
+  defines them but in no other Go file of the repository, so that they need not be exported? Go by name, and ignore comments
+  and strings. Cite each definition.
+derivation: exported helper methods whose identifier occurs in one file only, more than once
+truth:
+- what: CommitsHelper.SplitPreservedCommitMessage
+  any:
+  - path: pkg/gui/controllers/helpers/commits_helper.go
+    start: 64
+    end: 64
+- what: ConfirmationHelper.ResizeCommitMessagePanels
+  any:
+  - path: pkg/gui/controllers/helpers/confirmation_helper.go
+    start: 462
+    end: 462
+- what: ConfirmationHelper.IsPopupPanel
+  any:
+  - path: pkg/gui/controllers/helpers/confirmation_helper.go
+    start: 486
+    end: 486
+- what: DiffHelper.RenderDiff
+  any:
+  - path: pkg/gui/controllers/helpers/diff_helper.go
+    start: 147
+    end: 147
+- what: DiffLineHelper.ChangeLineOrdinal
+  any:
+  - path: pkg/gui/controllers/helpers/diff_line_restore.go
+    start: 275
+    end: 275
+- what: DiffLineHelper.RevealChangeLineAtOrdinal
+  any:
+  - path: pkg/gui/controllers/helpers/diff_line_restore.go
+    start: 297
+    end: 297
+- what: MergeAndRebaseHelper.PromptForConflictHandling
+  any:
+  - path: pkg/gui/controllers/helpers/merge_and_rebase_helper.go
+    start: 297
+    end: 297
+- what: MergeAndRebaseHelper.RegularMerge
+  any:
+  - path: pkg/gui/controllers/helpers/merge_and_rebase_helper.go
+    start: 728
+    end: 728
+- what: MergeConflictsHelper.EscapeMerge
+  any:
+  - path: pkg/gui/controllers/helpers/merge_conflicts_helper.go
+    start: 59
+    end: 59
+- what: MergeConflictsHelper.SetConflictsAndRender
+  any:
+  - path: pkg/gui/controllers/helpers/merge_conflicts_helper.go
+    start: 72
+    end: 72
+- what: RefreshHelper.SetRefsSnapshot
+  any:
+  - path: pkg/gui/controllers/helpers/refresh_helper.go
+    start: 648
+    end: 648
+- what: SearchHelper.DisplayFilterStatus
+  any:
+  - path: pkg/gui/controllers/helpers/search_helper.go
+    start: 67
+    end: 67
+- what: SearchHelper.DisplaySearchStatus
+  any:
+  - path: pkg/gui/controllers/helpers/search_helper.go
+    start: 80
+    end: 80
+- what: SearchHelper.ConfirmFilter
+  any:
+  - path: pkg/gui/controllers/helpers/search_helper.go
+    start: 125
+    end: 125
+- what: SearchHelper.ConfirmSearch
+  any:
+  - path: pkg/gui/controllers/helpers/search_helper.go
+    start: 144
+    end: 144
+- what: SearchHelper.HidePrompt
+  any:
+  - path: pkg/gui/controllers/helpers/search_helper.go
+    start: 341
+    end: 341
+- what: UpstreamHelper.GetSuggestedRemote
+  any:
+  - path: pkg/gui/controllers/helpers/upstream_helper.go
+    start: 62
+    end: 62
+- what: WorkingTreeHelper.AnyTrackedFilesExceptSubmodules
+  any:
+  - path: pkg/gui/controllers/helpers/working_tree_helper.go
+    start: 68
+    end: 68
+- what: WorkingTreeHelper.HandleCommitPressWithMessage
+  any:
+  - path: pkg/gui/controllers/helpers/working_tree_helper.go
+    start: 157
+    end: 157
+optional:
+- path: pkg/gui/controllers/helpers/working_tree_helper.go
+  start: 68
+  end: 68
+- path: pkg/gui/controllers/helpers/working_tree_helper.go
+  start: 69
+  end: 69
+- path: pkg/gui/controllers/helpers/working_tree_helper.go
+  start: 72
+  end: 72
+- path: pkg/gui/controllers/helpers/working_tree_helper.go
+  start: 98
+  end: 98
+- path: pkg/gui/controllers/helpers/diff_line_restore.go
+  start: 275
+  end: 275
+- path: pkg/gui/controllers/helpers/diff_line_restore.go
+  start: 612
+  end: 612
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 115
+  end: 115
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 125
+  end: 125
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 117
+  end: 117
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 144
+  end: 144
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 67
+  end: 67
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 313
+  end: 313
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 80
+  end: 80
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 306
+  end: 306
+- path: pkg/gui/controllers/helpers/merge_conflicts_helper.go
+  start: 59
+  end: 59
+- path: pkg/gui/controllers/helpers/merge_conflicts_helper.go
+  start: 138
+  end: 138
+- path: pkg/gui/controllers/helpers/upstream_helper.go
+  start: 52
+  end: 52
+- path: pkg/gui/controllers/helpers/upstream_helper.go
+  start: 62
+  end: 62
+- path: pkg/gui/controllers/helpers/working_tree_helper.go
+  start: 157
+  end: 157
+- path: pkg/gui/controllers/helpers/working_tree_helper.go
+  start: 236
+  end: 236
+- path: pkg/gui/controllers/helpers/working_tree_helper.go
+  start: 266
+  end: 266
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 224
+  end: 224
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 318
+  end: 318
+- path: pkg/gui/controllers/helpers/search_helper.go
+  start: 341
+  end: 341
+- path: pkg/gui/controllers/helpers/confirmation_helper.go
+  start: 486
+  end: 486
+- path: pkg/gui/controllers/helpers/confirmation_helper.go
+  start: 491
+  end: 491
+- path: pkg/gui/controllers/helpers/merge_and_rebase_helper.go
+  start: 291
+  end: 291
+- path: pkg/gui/controllers/helpers/merge_and_rebase_helper.go
+  start: 297
+  end: 297
+- path: pkg/gui/controllers/helpers/merge_and_rebase_helper.go
+  start: 621
+  end: 621
+- path: pkg/gui/controllers/helpers/merge_and_rebase_helper.go
+  start: 635
+  end: 635
+- path: pkg/gui/controllers/helpers/merge_and_rebase_helper.go
+  start: 648
+  end: 648
+- path: pkg/gui/controllers/helpers/merge_and_rebase_helper.go
+  start: 661
+  end: 661
+- path: pkg/gui/controllers/helpers/merge_and_rebase_helper.go
+  start: 728
+  end: 728
+- path: pkg/gui/controllers/helpers/diff_helper.go
+  start: 147
+  end: 147
+- path: pkg/gui/controllers/helpers/diff_helper.go
+  start: 209
+  end: 209
+- path: pkg/gui/controllers/helpers/confirmation_helper.go
+  start: 321
+  end: 321
+- path: pkg/gui/controllers/helpers/confirmation_helper.go
+  start: 462
+  end: 462
+- path: pkg/gui/controllers/helpers/diff_line_restore.go
+  start: 297
+  end: 297
+- path: pkg/gui/controllers/helpers/diff_line_restore.go
+  start: 628
+  end: 628
+- path: pkg/gui/controllers/helpers/merge_conflicts_helper.go
+  start: 72
+  end: 72
+- path: pkg/gui/controllers/helpers/merge_conflicts_helper.go
+  start: 132
+  end: 132
+- path: pkg/gui/controllers/helpers/refresh_helper.go
+  start: 648
+  end: 648
+- path: pkg/gui/controllers/helpers/refresh_helper.go
+  start: 693
+  end: 693
+- path: pkg/gui/controllers/helpers/commits_helper.go
+  start: 64
+  end: 64
+- path: pkg/gui/controllers/helpers/commits_helper.go
+  start: 75
+  end: 75

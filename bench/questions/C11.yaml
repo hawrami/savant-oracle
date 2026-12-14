@@ -1,0 +1,34 @@
+id: C11
+type: whole-repo
+tool: ask
+repo: confirm
+question: docs/Config.md and docs-master/Config.md both list the user settings with example YAML. Which setting names appear
+  in only one of the two files? Cite each in the file that has it.
+derivation: YAML keys of both files compared, then read by hand
+truth:
+- what: skipHookPrefixes
+  any:
+  - path: docs-master/Config.md
+    start: 467
+    end: 467
+- what: jumpBack
+  any:
+  - path: docs-master/Config.md
+    start: 719
+    end: 719
+- what: jumpForward
+  any:
+  - path: docs-master/Config.md
+    start: 720
+    end: 720
+- what: showOriginOfLine
+  any:
+  - path: docs-master/Config.md
+    start: 873
+    end: 873
+- what: skipHookPrefix
+  any:
+  - path: docs/Config.md
+    start: 465
+    end: 465
+optional: []

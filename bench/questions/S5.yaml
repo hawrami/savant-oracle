@@ -1,0 +1,20 @@
+id: S5
+type: seeded-bugs
+tool: bugs
+repo: seeded
+scope: ' in dbt-athena (files under dbt-athena/src)'
+focus: cross-file contract mismatches, where one file produces or passes something (a key, column, argument order,
+  constant, config name) that another file expects differently
+derivation: bugs injected by bench/truth/seed.py; see bench/seed_bugs.patch
+truth:
+- what: create_table_as passes 'buckets' but athena__py_save_table_as reads 'bucket_count'
+  any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql
+    start: 106
+    end: 106
+- what: Python returns TOO_MANY_PARTITIONS but three macros compare with TOO_MANY_OPEN_PARTITIONS
+  any:
+  - path: dbt-athena/src/dbt/adapters/athena/impl.py
+    start: 1703
+    end: 1703
+optional: []

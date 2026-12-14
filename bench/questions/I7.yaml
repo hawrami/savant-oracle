@@ -1,0 +1,54 @@
+id: I7
+type: impact
+tool: impact
+question: In BaseAdapter.standardize_grants_dict, read the result columns as `principal` and `privilege` instead
+  of `grantee` and `privilege_type`. Adapters that rely on this base implementation must return the new column names
+  from their show-grants query; adapters with their own implementation are unaffected. Only look at files under
+  a package's src/ directory, and ignore the dbt-tests-adapter package, tests and changelogs.
+derivation: 'Manual: Snowflake and Spark override the method; Redshift delegates to the base only on its legacy
+  pg_user path'
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 928
+    end: 928
+- any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/adapters/apply_grants.sql
+    start: 5
+    end: 5
+- any:
+  - path: dbt-postgres/src/dbt/include/postgres/macros/adapters.sql
+    start: 227
+    end: 227
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/adapters/apply_grants.sql
+    start: 76
+    end: 76
+optional:
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 912
+  end: 912
+- path: dbt-adapters/src/dbt/include/global_project/macros/adapters/apply_grants.sql
+  start: 150
+  end: 150
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/adapters/apply_grants.sql
+  start: 10
+  end: 10
+- path: dbt-postgres/src/dbt/include/postgres/macros/adapters.sql
+  start: 230
+  end: 230
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 554
+  end: 554
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 575
+  end: 575
+- path: dbt-redshift/src/dbt/include/redshift/macros/adapters/apply_grants.sql
+  start: 65
+  end: 73
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 659
+  end: 659
+- path: dbt-spark/src/dbt/adapters/spark/impl.py
+  start: 513
+  end: 513

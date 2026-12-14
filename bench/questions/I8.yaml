@@ -1,0 +1,138 @@
+id: I8
+type: impact
+tool: impact
+question: In the adapter method `quote_seed_column(column, quote_config)`, make every parameter after `column` keyword-only,
+  in the base class and in all overrides. List every definition to change and every call that passes those arguments
+  positionally. Include tests.
+derivation: grep for definitions and calls; each call was checked to pass quote_config positionally
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1207
+    end: 1207
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/seeds/helpers.sql
+    start: 16
+    end: 16
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/seeds/helpers.sql
+    start: 80
+    end: 80
+- any:
+  - path: dbt-athena/src/dbt/adapters/athena/impl.py
+    start: 623
+    end: 623
+- any:
+  - path: dbt-athena/src/dbt/adapters/athena/impl.py
+    start: 629
+    end: 632
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+    start: 67
+    end: 67
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+    start: 134
+    end: 134
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+    start: 152
+    end: 152
+- any:
+  - path: dbt-athena/tests/unit/test_adapter.py
+    start: 691
+    end: 691
+- any:
+  - path: dbt-lakecompute/src/dbt/adapters/lakecompute/impl.py
+    start: 126
+    end: 126
+- any:
+  - path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/seed.sql
+    start: 18
+    end: 18
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/materializations/seeds/helpers.sql
+    start: 12
+    end: 12
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+    start: 640
+    end: 640
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+    start: 19
+    end: 19
+- any:
+  - path: dbt-spark/src/dbt/include/spark/macros/materializations/seed.sql
+    start: 64
+    end: 64
+optional:
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 1207
+  end: 1207
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/seeds/helpers.sql
+  start: 8
+  end: 8
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/seeds/helpers.sql
+  start: 16
+  end: 16
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/seeds/helpers.sql
+  start: 77
+  end: 80
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 623
+  end: 623
+- path: dbt-athena/src/dbt/adapters/athena/impl.py
+  start: 629
+  end: 632
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 40
+  end: 40
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 67
+  end: 67
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 97
+  end: 97
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 134
+  end: 134
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 152
+  end: 152
+- path: dbt-athena/tests/unit/test_adapter.py
+  start: 690
+  end: 691
+- path: dbt-lakecompute/src/dbt/adapters/lakecompute/impl.py
+  start: 126
+  end: 126
+- path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/seed.sql
+  start: 13
+  end: 13
+- path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/seed.sql
+  start: 18
+  end: 18
+- path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/seed.sql
+  start: 45
+  end: 46
+- path: dbt-redshift/src/dbt/include/redshift/macros/materializations/seeds/helpers.sql
+  start: 3
+  end: 3
+- path: dbt-redshift/src/dbt/include/redshift/macros/materializations/seeds/helpers.sql
+  start: 12
+  end: 12
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 640
+  end: 640
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+  start: 11
+  end: 11
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+  start: 19
+  end: 19
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/seed.sql
+  start: 56
+  end: 56
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/seed.sql
+  start: 64
+  end: 64

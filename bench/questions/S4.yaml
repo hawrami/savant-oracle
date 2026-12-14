@@ -1,0 +1,23 @@
+id: S4
+type: seeded-bugs
+tool: bugs
+repo: seeded
+scope: ' in dbt-bigquery (files under dbt-bigquery/src)'
+focus: cross-file contract mismatches, where one file produces or passes something (a key, column, argument order,
+  constant, config name) that another file expects differently
+derivation: bugs injected by bench/truth/seed.py; see bench/seed_bugs.patch
+truth:
+- what: the microbatch wrapper passes partitions and partition_by in the wrong order for bq_insert_overwrite_sql
+  any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/microbatch.sql
+    start: 24
+    end: 24
+- what: get_table_options reads partition_expiration but the config field is partition_expiration_days
+  any:
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1339
+    end: 1339
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/impl.py
+    start: 1340
+    end: 1340
+optional: []

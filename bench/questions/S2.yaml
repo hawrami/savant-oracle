@@ -1,0 +1,21 @@
+id: S2
+type: seeded-bugs
+tool: bugs
+repo: seeded
+scope: ' in dbt-redshift (files under dbt-redshift/src)'
+focus: cross-file contract mismatches, where one file produces or passes something (a key, column, argument order,
+  constant, config name) that another file expects differently
+derivation: bugs injected by bench/truth/seed.py; see bench/seed_bugs.patch
+truth:
+- what: describe query aliases the column sort_key_pos but Python reads sort_key_position
+  any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/describe.sql
+    start: 36
+    end: 36
+- what: CATALOG_COLUMNS swaps column_name and column_index relative to the column types and the row tuples built
+    in _get_one_catalog
+  any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 116
+    end: 117
+optional: []

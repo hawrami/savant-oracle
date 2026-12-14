@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+!.env.example
+# benchmark working data: cloned repo, seeded copy, embedding index, raw transcripts
+bench/.repos/
+bench/.work/
+demo/.work/
+# working notes, not part of the project
+GAME_PLAN.md
+STATUS.md
+LAUNCH.md
+docs/demo-script.md

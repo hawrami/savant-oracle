@@ -1,0 +1,53 @@
+id: R3
+type: references
+tool: ask
+question: List every place where Python code reads an operating-system environment variable, including reads where
+  the variable's name is held in a constant. Only look at files under a package's src/ directory, and ignore the
+  dbt-tests-adapter package, tests and changelogs.
+derivation: grep for getenv and os.environ
+truth:
+- any:
+  - path: dbt-lakecompute/src/dbt/adapters/lakecompute/credentials.py
+    start: 51
+    end: 51
+- any:
+  - path: dbt-lakecompute/src/dbt/adapters/lakecompute/install.py
+    start: 156
+    end: 156
+- any:
+  - path: dbt-lakecompute/src/dbt/adapters/lakecompute/install.py
+    start: 163
+    end: 163
+- any:
+  - path: dbt-lakecompute/src/dbt/adapters/lakecompute/install.py
+    start: 170
+    end: 170
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/connections.py
+    start: 34
+    end: 34
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 35
+    end: 35
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/connections.py
+    start: 68
+    end: 68
+- any:
+  - path: dbt-spark/src/dbt/adapters/spark/impl.py
+    start: 50
+    end: 50
+optional:
+- path: dbt-lakecompute/src/dbt/adapters/lakecompute/credentials.py
+  start: 9
+  end: 9
+- path: dbt-lakecompute/src/dbt/adapters/lakecompute/credentials.py
+  start: 51
+  end: 51
+- path: dbt-lakecompute/src/dbt/adapters/lakecompute/install.py
+  start: 48
+  end: 48
+- path: dbt-lakecompute/src/dbt/adapters/lakecompute/install.py
+  start: 156
+  end: 156

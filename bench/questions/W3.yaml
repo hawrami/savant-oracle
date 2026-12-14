@@ -1,0 +1,39 @@
+id: W3
+type: whole-repo
+tool: ask
+question: Which adapter-specific macro implementations (`<adapter>__<name>`) declare a different number of parameters
+  than the `default__<name>` implementation of the same macro? Cite each such adapter macro. Only look at files
+  under a package's src/ directory, and ignore the dbt-tests-adapter package, tests and changelogs.
+derivation: parsed parameter lists of every macro compared with default__
+truth:
+- what: athena__create_table_as
+  any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql
+    start: 6
+    end: 6
+- what: bigquery__create_table_as
+  any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql
+    start: 1
+    end: 1
+- what: lakecompute__create_table_as
+  any:
+  - path: dbt-lakecompute/src/dbt/include/lakecompute/macros/relations/table/create.sql
+    start: 3
+    end: 3
+- what: snowflake__create_table_as
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+    start: 1
+    end: 1
+- what: snowflake__list_relations_without_caching
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/metadata/list_relations_without_caching.sql
+    start: 1
+    end: 1
+- what: spark__create_table_as
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 146
+    end: 146
+optional: []

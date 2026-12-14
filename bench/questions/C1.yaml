@@ -1,0 +1,47 @@
+id: C1
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which fields of the `TranslationSet` struct are never mentioned in any Go file other than pkg/i18n/english.go, so
+  that their text can never be shown? Go by name, and ignore comments and strings. Cite each field's declaration or its English
+  text.
+derivation: struct fields minus identifiers in all other Go files
+truth:
+- what: GitconfigParseErr
+  any:
+  - path: pkg/i18n/english.go
+    start: 311
+    end: 311
+  - path: pkg/i18n/english.go
+    start: 1595
+    end: 1595
+- what: SortOrderPrompt
+  any:
+  - path: pkg/i18n/english.go
+    start: 965
+    end: 965
+- what: Switching
+  any:
+  - path: pkg/i18n/english.go
+    start: 1022
+    end: 1022
+  - path: pkg/i18n/english.go
+    start: 2311
+    end: 2311
+- what: DetachWorktree
+  any:
+  - path: pkg/i18n/english.go
+    start: 1029
+    end: 1029
+  - path: pkg/i18n/english.go
+    start: 2320
+    end: 2320
+- what: NewBranchName
+  any:
+  - path: pkg/i18n/english.go
+    start: 1047
+    end: 1047
+  - path: pkg/i18n/english.go
+    start: 2334
+    end: 2334
+optional: []

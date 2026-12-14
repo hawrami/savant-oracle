@@ -1,0 +1,176 @@
+id: I1
+type: impact
+tool: impact
+question: Rename the macro that builds Python scalar functions from `scalar_function_python` to `scalar_udf_python`
+  in every adapter that implements it (for example `snowflake__scalar_function_python` becomes `snowflake__scalar_udf_python`).
+  The SQL and JavaScript variants keep their names.
+derivation: 'Manual: nothing calls the macro by name. The name is built in BaseRelation.get_function_macro_name
+  and dispatched in function.sql.'
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/relation.py
+    start: 536
+    end: 536
+- any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/functions/scalar.sql
+    start: 46
+    end: 46
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/functions/scalar.sql
+    start: 49
+    end: 49
+- any:
+  - path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+    start: 145
+    end: 145
+optional:
+- path: dbt-adapters/src/dbt/adapters/base/relation.py
+  start: 535
+  end: 535
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/functions/function.sql
+  start: 8
+  end: 8
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/functions/function.sql
+  start: 12
+  end: 14
+- path: dbt-bigquery/tests/functional/functions/files.py
+  start: 36
+  end: 36
+- path: dbt-bigquery/tests/functional/functions/files.py
+  start: 52
+  end: 52
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 6
+  end: 6
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 14
+  end: 18
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 178
+  end: 178
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 182
+  end: 183
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 187
+  end: 187
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 191
+  end: 191
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 196
+  end: 196
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 200
+  end: 200
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 225
+  end: 226
+- path: dbt-bigquery/tests/functional/functions/test_udfs.py
+  start: 231
+  end: 232
+- path: dbt-postgres/tests/functional/functions/test_udfs.py
+  start: 7
+  end: 7
+- path: dbt-postgres/tests/functional/functions/test_udfs.py
+  start: 33
+  end: 33
+- path: dbt-redshift/tests/functional/functions/test_udfs.py
+  start: 10
+  end: 10
+- path: dbt-redshift/tests/functional/functions/test_udfs.py
+  start: 66
+  end: 66
+- path: dbt-snowflake/tests/functional/functions/test_udfs.py
+  start: 15
+  end: 22
+- path: dbt-snowflake/tests/functional/functions/test_udfs.py
+  start: 89
+  end: 89
+- path: dbt-snowflake/tests/functional/functions/test_udfs.py
+  start: 93
+  end: 93
+- path: dbt-snowflake/tests/functional/functions/test_udfs.py
+  start: 97
+  end: 97
+- path: dbt-snowflake/tests/functional/functions/test_udfs.py
+  start: 112
+  end: 112
+- path: dbt-snowflake/tests/functional/functions/test_udfs.py
+  start: 116
+  end: 116
+- path: dbt-snowflake/tests/functional/functions/test_udfs.py
+  start: 129
+  end: 130
+- path: dbt-tests-adapter/.changes/1.19.3.md
+  start: 5
+  end: 5
+- path: dbt-tests-adapter/.changes/1.19.6.md
+  start: 5
+  end: 5
+- path: dbt-tests-adapter/.changes/1.20.0.md
+  start: 6
+  end: 6
+- path: dbt-tests-adapter/CHANGELOG.md
+  start: 29
+  end: 29
+- path: dbt-tests-adapter/CHANGELOG.md
+  start: 62
+  end: 62
+- path: dbt-tests-adapter/CHANGELOG.md
+  start: 82
+  end: 82
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/files.py
+  start: 18
+  end: 18
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/files.py
+  start: 23
+  end: 23
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/files.py
+  start: 135
+  end: 135
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/files.py
+  start: 152
+  end: 153
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/files.py
+  start: 160
+  end: 160
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 117
+  end: 117
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 121
+  end: 122
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 126
+  end: 126
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 130
+  end: 131
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 150
+  end: 150
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 154
+  end: 154
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 180
+  end: 180
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 184
+  end: 184
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 234
+  end: 234
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 240
+  end: 241
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 245
+  end: 245
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 280
+  end: 281
+- path: dbt-tests-adapter/src/dbt/tests/adapter/functions/test_udfs.py
+  start: 290
+  end: 291

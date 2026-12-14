@@ -1,0 +1,21 @@
+id: S1
+type: seeded-bugs
+tool: bugs
+repo: seeded
+scope: ' in the core dbt-adapters package (files under dbt-adapters/src)'
+focus: cross-file contract mismatches, where one file produces or passes something (a key, column, argument order,
+  constant, config name) that another file expects differently
+derivation: bugs injected by bench/truth/seed.py; see bench/seed_bugs.patch
+truth:
+- what: strategy_arg_dict carries the key 'predicates' but every strategy macro reads 'incremental_predicates'
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/incremental.sql
+    start: 62
+    end: 62
+- what: the check snapshot strategy returns 'hard_delete' but helpers and Python read 'hard_deletes' (the timestamp
+    strategy is right)
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+    start: 187
+    end: 187
+optional: []

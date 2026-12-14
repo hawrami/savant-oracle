@@ -1,0 +1,196 @@
+id: T5
+type: trace
+tool: trace
+question: the snapshot configs `hard_deletes` and legacy `invalidate_hard_deletes`, from where they are read to
+  every place they change the generated SQL or validation. Core dbt-adapters package only. Cover Python and SQL/Jinja
+  under src/. Leave out tests, documentation, docstrings and comments.
+derivation: grep in dbt-adapters/src, comments removed
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 272
+    end: 272
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1015
+    end: 1015
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 2060
+    end: 2060
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 2064
+    end: 2079
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 43
+    end: 43
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 90
+    end: 90
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 104
+    end: 104
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 113
+    end: 113
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 126
+    end: 126
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 134
+    end: 134
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 138
+    end: 138
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 149
+    end: 149
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 157
+    end: 157
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 172
+    end: 172
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 220
+    end: 220
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 224
+    end: 224
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 245
+    end: 245
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+    start: 287
+    end: 288
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+    start: 57
+    end: 58
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+    start: 82
+    end: 83
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+    start: 151
+    end: 152
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+    start: 186
+    end: 187
+optional:
+- path: dbt-adapters/.changes/1.11.0.md
+  start: 5
+  end: 5
+- path: dbt-adapters/.changes/1.16.3.md
+  start: 5
+  end: 5
+- path: dbt-adapters/.changes/1.17.0.md
+  start: 9
+  end: 9
+- path: dbt-adapters/.changes/1.23.0.md
+  start: 11
+  end: 11
+- path: dbt-adapters/.changes/1.24.3.md
+  start: 10
+  end: 10
+- path: dbt-adapters/.changes/1.25.0.md
+  start: 11
+  end: 11
+- path: dbt-adapters/CHANGELOG.md
+  start: 23
+  end: 23
+- path: dbt-adapters/CHANGELOG.md
+  start: 67
+  end: 67
+- path: dbt-adapters/CHANGELOG.md
+  start: 114
+  end: 114
+- path: dbt-adapters/CHANGELOG.md
+  start: 262
+  end: 262
+- path: dbt-adapters/CHANGELOG.md
+  start: 301
+  end: 301
+- path: dbt-adapters/CHANGELOG.md
+  start: 459
+  end: 459
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 272
+  end: 272
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 1015
+  end: 1015
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 2060
+  end: 2079
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 43
+  end: 43
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 90
+  end: 90
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 104
+  end: 104
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 113
+  end: 113
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 126
+  end: 126
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 134
+  end: 134
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 138
+  end: 138
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 149
+  end: 149
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 157
+  end: 157
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 172
+  end: 172
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 220
+  end: 220
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 224
+  end: 224
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 245
+  end: 245
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql
+  start: 285
+  end: 288
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+  start: 57
+  end: 58
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+  start: 82
+  end: 83
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+  start: 151
+  end: 152
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/strategies.sql
+  start: 186
+  end: 187

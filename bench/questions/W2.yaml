@@ -1,0 +1,218 @@
+id: W2
+type: whole-repo
+tool: ask
+question: Which macro names are dispatched with a literal name in `adapter.dispatch('<name>', ...)` but have no
+  `default__<name>` implementation anywhere in the repository? Cite the dispatch call for each name. Only look at
+  files under a package's src/ directory, and ignore the dbt-tests-adapter package, tests and changelogs.
+derivation: regex index of dispatch calls minus macros named default__*
+truth:
+- what: alter_column_set_constraints
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 213
+    end: 213
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 216
+    end: 216
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 212
+    end: 212
+- what: alter_table_add_constraints
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 198
+    end: 198
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 201
+    end: 201
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 197
+    end: 197
+- what: assert_not_null
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/utils/assert_not_null.sql
+    start: 2
+    end: 2
+  - path: dbt-spark/src/dbt/include/spark/macros/utils/assert_not_null.sql
+    start: 5
+    end: 5
+  - path: dbt-spark/src/dbt/include/spark/macros/utils/assert_not_null.sql
+    start: 1
+    end: 1
+- what: clustered_cols
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 107
+    end: 107
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 110
+    end: 110
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 106
+    end: 106
+- what: comment_clause
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 69
+    end: 69
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 72
+    end: 72
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 68
+    end: 68
+- what: create_temporary_view
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 136
+    end: 136
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 140
+    end: 140
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 135
+    end: 135
+- what: end_of_time
+  any:
+  - path: dbt-athena/src/dbt/include/athena/macros/utils/timestamps.sql
+    start: 22
+    end: 22
+  - path: dbt-athena/src/dbt/include/athena/macros/utils/timestamps.sql
+    start: 25
+    end: 25
+  - path: dbt-athena/src/dbt/include/athena/macros/utils/timestamps.sql
+    start: 21
+    end: 21
+- what: file_format_clause
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 17
+    end: 17
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 20
+    end: 20
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 16
+    end: 16
+- what: get_columns_in_relation_raw
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 278
+    end: 278
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 281
+    end: 281
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 277
+    end: 277
+- what: insert_overwrite_get_sql
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/insert_overwrite.sql
+    start: 16
+    end: 16
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/insert_overwrite.sql
+    start: 19
+    end: 19
+- what: location_clause
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 29
+    end: 29
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 32
+    end: 32
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 28
+    end: 28
+- what: options_clause
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 42
+    end: 42
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 45
+    end: 45
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 41
+    end: 41
+- what: partition_cols
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 87
+    end: 87
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 90
+    end: 90
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 86
+    end: 86
+- what: persist_constraints
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 186
+    end: 186
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 189
+    end: 189
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 185
+    end: 185
+- what: resolve_incremental_tmp_relation
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+    start: 84
+    end: 84
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+    start: 88
+    end: 88
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+    start: 96
+    end: 96
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql
+    start: 83
+    end: 83
+- what: set_query_tag
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 149
+    end: 149
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 153
+    end: 153
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 148
+    end: 148
+- what: should_replace_on_create
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/replace_guard.sql
+    start: 2
+    end: 2
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/replace_guard.sql
+    start: 6
+    end: 6
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/replace_guard.sql
+    start: 1
+    end: 1
+- what: tblproperties_clause
+  any:
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 2
+    end: 2
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 5
+    end: 5
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 1
+    end: 1
+- what: unset_query_tag
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 166
+    end: 166
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 170
+    end: 170
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 165
+    end: 165
+optional: []

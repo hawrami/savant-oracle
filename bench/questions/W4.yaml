@@ -1,0 +1,135 @@
+id: W4
+type: whole-repo
+tool: ask
+question: Which macros without an adapter prefix are defined in more than one package of this repository, so that
+  one definition can shadow another? Cite one definition per macro name. Only look at files under a package's src/
+  directory, and ignore the dbt-tests-adapter package, tests and changelogs.
+derivation: index of macro definitions grouped by name
+truth:
+- what: cast_from_string_unsupported_for
+  any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/utils/safe_cast.sql
+    start: 25
+    end: 25
+  - path: dbt-spark/src/dbt/include/spark/macros/utils/safe_cast.sql
+    start: 6
+    end: 6
+- what: create_or_replace_view
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/relations/view/replace.sql
+    start: 24
+    end: 24
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/view/create_or_replace_view.sql
+    start: 1
+    end: 1
+- what: create_table_as
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/relations/table/create.sql
+    start: 11
+    end: 11
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql
+    start: 1
+    end: 1
+- what: get_column_comment_sql
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 1
+    end: 1
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 232
+    end: 232
+- what: get_incremental_insert_overwrite_sql
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/strategies.sql
+    start: 43
+    end: 43
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/insert_overwrite.sql
+    start: 15
+    end: 15
+- what: get_insert_into_sql
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/strategies.sql
+    start: 82
+    end: 82
+  - path: dbt-spark/src/dbt/include/spark/macros/materializations/incremental/strategies.sql
+    start: 18
+    end: 18
+- what: get_merge_update_columns
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/column_helpers.sql
+    start: 57
+    end: 57
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/merge.sql
+    start: 1
+    end: 1
+- what: get_persist_docs_column_list
+  any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql
+    start: 18
+    end: 18
+  - path: dbt-spark/src/dbt/include/spark/macros/adapters.sql
+    start: 240
+    end: 240
+- what: handle_existing_table
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/relations/view/replace.sql
+    start: 59
+    end: 59
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/relations/view/replace.sql
+    start: 47
+    end: 47
+- what: is_incremental
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/is_incremental.sql
+    start: 2
+    end: 2
+  - path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/incremental.sql
+    start: 77
+    end: 77
+- what: make_temp_relation
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/adapters/relation.sql
+    start: 9
+    end: 9
+  - path: dbt-athena/src/dbt/include/athena/macros/adapters/relation.sql
+    start: 51
+    end: 51
+- what: py_script_comment
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/python_model/python.sql
+    start: 131
+    end: 131
+  - path: dbt-spark/src/dbt/include/spark/macros/materializations/table.sql
+    start: 104
+    end: 104
+- what: py_write_table
+  any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/table.sql
+    start: 48
+    end: 48
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+    start: 382
+    end: 382
+  - path: dbt-spark/src/dbt/include/spark/macros/materializations/table.sql
+    start: 51
+    end: 51
+- what: run_hooks
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/hooks.sql
+    start: 1
+    end: 1
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/hooks.sql
+    start: 1
+    end: 1
+  - path: dbt-lakecompute/src/dbt/include/lakecompute/macros/hooks.sql
+    start: 6
+    end: 6
+- what: sync_column_schemas
+  any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/on_schema_change.sql
+    start: 67
+    end: 67
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/on_schema_change.sql
+    start: 1
+    end: 1
+optional: []

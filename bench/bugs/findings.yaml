@@ -1,0 +1,1468 @@
+# Every finding of the bug-finding test, merged across conditions and labelled by the rules in PROTOCOL.md.
+# found_by counts the findings of each condition that describe this defect. severity is the judge's own estimate.
+# harmless is also used where the mismatch is there but no wrong result could be shown.
+# Nothing here was confirmed on a live warehouse.
+# upstream: one or two keyword searches of dbt-labs/dbt-adapters issues and pull requests on Dec 12 2026.
+# The newest upstream commit on that day was the tested one.
+defects:
+- title: dry_run stores a formatted byte string in the integer bytes_processed field
+  package: dbt-bigquery
+  label: real
+  severity: low
+  found_by:
+    full: 1
+    agent: 1
+    area: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/connections.py:433-433
+  - dbt-bigquery/src/dbt/adapters/bigquery/connections.py:390-390
+  - dbt-bigquery/src/dbt/adapters/bigquery/connections.py:59-59
+  evidence: Formatted text such as "1.0 KB" is put in bytes_processed, which the response class declares as an integer.
+  checked: source read
+  upstream: no matching report found
+- title: upload_file cannot accept a schema argument
+  package: dbt-bigquery
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/connections.py:559-560
+  - dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql:251-251
+  evidence: json.load is called on the schema argument, which a macro can only pass as text or a list; AttributeError.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: Base64 keyfile_json is advertised but cannot work
+  package: dbt-bigquery
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/credentials.py:239-243
+  - dbt-bigquery/src/dbt/adapters/bigquery/credentials.py:73-75
+  - dbt-bigquery/src/dbt/adapters/bigquery/credentials.py:365-366
+  evidence: The comment and docs promise base64, but the field only accepts a dict and the decoded text is never parsed as JSON.
+  checked: source read
+  upstream: no matching report found
+- title: Batch source freshness only queries the first source's project and region
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:1272-1280
+  - dbt-bigquery/src/dbt/include/bigquery/macros/metadata.sql:5-6
+  - dbt-adapters/src/dbt/adapters/base/impl.py:1633-1636
+  evidence: Batch freshness (opt-in flag) queries the metadata of relations[0]'s project and region for every source.
+  checked: source read
+  upstream: 'already reported: #2107'
+- title: Iceberg tables without a storage location get storage_uri='None'
+  package: dbt-bigquery
+  label: harmless
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:1354-1354
+  - dbt-bigquery/src/dbt/adapters/bigquery/catalogs/_biglake_metastore.py:37-38
+  - dbt-bigquery/src/dbt/adapters/bigquery/constants.py:28-32
+  evidence: storage_uri becomes the text 'None', but an Iceberg table without a storage location fails anyway.
+  checked: source read
+- title: copy_table error names an option that is not accepted
+  package: dbt-bigquery
+  label: harmless
+  severity: low
+  found_by:
+    agent: 1
+    area: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:616-616
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:610-613
+  evidence: Only the wording of an error message is wrong.
+  checked: source read
+- title: Ingestion-time partitioned tables never count as replaceable
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:726-729
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:720-722
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_partition.py:57-59
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental.sql:120-122
+  evidence: The check is inverted for ingestion-time partitioning, so the table is dropped on every full refresh although nothing changed.
+  checked: source read
+  upstream: no matching report found
+- title: Range-partition match is case-sensitive against a lower-cased config
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:735-735
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_partition.py:111-114
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:727-727
+  evidence: The configured range field is lower-cased and the table's field is not, so a mixed-case field never matches.
+  checked: source read
+  upstream: 'already reported: #1407'
+- title: Materialized view clustering compared case-sensitively, forcing a rebuild
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+    rag: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation.py:140-140
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:755-757
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_cluster.py:48-54
+  evidence: Materialized view clustering is compared with case; a different case forces a rebuild on every run.
+  checked: source read
+  upstream: no matching report found
+- title: Materialized view description is read from the wrong place
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_options.py:152-162
+  - dbt-adapters/src/dbt/adapters/contracts/relation.py:54-54
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_options.py:188-188
+  - dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql:125-125
+  evidence: The description is read from config.extra, where it is never set, so with persist_docs a described view always looks changed.
+  checked: source read
+  upstream: 'already reported: #531'
+- title: labels_from_meta has no effect on materialized views
+  package: dbt-bigquery
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_options.py:154-162
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:1307-1309
+  evidence: labels_from_meta is handled for tables only; materialized views ignore it.
+  checked: source read
+  upstream: no matching report found
+- title: Materialized view expiration uses local time but is rendered as UTC
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_options.py:169-171
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_options.py:83-85
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:1298-1298
+  evidence: datetime.now() without a timezone is later compared and rendered as UTC.
+  checked: source read
+  upstream: no matching report found
+- title: Materialized view refresh interval loses whole days when read back
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_options.py:185-185
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_options.py:125-125
+  evidence: 'timedelta.seconds drops whole days: a 1440 minute interval is read back as 0.'
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: max_staleness is never read back from the materialized view
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    full: 1
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_options.py:187-187
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_options.py:158-158
+  evidence: max_staleness is always read back as None, so a configured value always looks changed.
+  checked: source read
+  upstream: no matching report found
+- title: Profile-level submission_method ignored when choosing the Python write template
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql:63-63
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:1502-1507
+  - dbt-adapters/src/dbt/adapters/base/impl.py:1811-1813
+  - dbt-bigquery/src/dbt/adapters/bigquery/credentials.py:105-105
+  evidence: The macro looks only at the model config, so a profile-level bigframes method gets the PySpark template.
+  checked: source read
+  upstream: no matching report found
+- title: column introspection uses ambient sql instead of compiled_code
+  package: dbt-bigquery
+  label: harmless
+  severity: low
+  found_by:
+    rag: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/adapters.sql:9-9
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/time_ingestion_tables.sql:39-39
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/insert_overwrite.sql:106-106
+  evidence: The ambient variable holds the same SQL at every call site in the repository.
+  checked: source read
+- title: Grants on materialized views render an invalid resource type
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/adapters/apply_grants.sql:15-15
+  - dbt-adapters/src/dbt/adapters/contracts/relation.py:20-20
+  - dbt-adapters/src/dbt/include/global_project/macros/materializations/models/materialized_view.sql:113-113
+  evidence: GRANT ... ON `materialized_view` is rendered; BigQuery's DCL has no such resource type.
+  checked: source read
+  upstream: 'already reported: #558'
+- title: copy materialization applies grants to undefined variables
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    full: 1
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/copy.sql:29-29
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/copy.sql:6-6
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/copy.sql:32-32
+  evidence: copy.sql applies grants with variables that are never set, so configured grants are skipped.
+  checked: source read
+  upstream: no matching report found
+- title: Incremental models do not replace an existing materialized view
+  package: dbt-bigquery
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental.sql:111-113
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/table.sql:6-6
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:201-201
+  evidence: Nothing drops an existing materialized view before the incremental model creates its table.
+  checked: source read
+  upstream: no matching report found
+- title: _dbt_max_partition reads a column that ingestion-time tables do not have
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/common.sql:7-8
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/common.sql:22-22
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/time_ingestion_tables.sql:20-20
+  evidence: _dbt_max_partition is declared from the configured field, a column that ingestion-time tables do not have.
+  checked: source read
+  upstream: no matching report found
+- title: Static copy_partitions with ingestion-time partitioning wraps the SQL twice
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/insert_overwrite.sql:102-106
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/insert_overwrite.sql:78-79
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental.sql:39-39
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/time_ingestion_tables.sql:3-3
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/insert_overwrite.sql:187-187
+  evidence: The ingestion-time wrapper is applied by the caller and again by the callee.
+  checked: source read
+  upstream: no matching report found
+- title: static copy_partitions timestamp-casts int64 partition values
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    full: 1
+    rag: 1
+    agent: 1
+    area: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/insert_overwrite.sql:113-113
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/insert_overwrite.sql:22-22
+  evidence: Partition ids are cast to timestamp whatever the data type, so int64 range partitions cannot be copied.
+  checked: source read
+  upstream: no matching report found
+- title: Dynamic copy_partitions does not skip the NULL partition
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/insert_overwrite.sql:192-193
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/insert_overwrite.sql:27-27
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/insert_overwrite.sql:235-236
+  evidence: A NULL partition reaches strftime on None.
+  checked: source read
+  upstream: 'already reported: #2086'
+- title: microbatch granularity check ignores the default day granularity
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    full: 1
+    agent: 1
+    area: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/microbatch.sql:9-9
+  - dbt-bigquery/src/dbt/adapters/bigquery/relation_configs/_partition.py:15-15
+  evidence: The check reads granularity from the raw config, so omitting it fails although the default is the required 'day'.
+  checked: source read
+  upstream: no matching report found
+- title: Python table materialization splits a string cluster_by into characters
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    full: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/materializations/table.sql:138-138
+  - dbt-bigquery/src/dbt/include/bigquery/macros/relations/cluster.sql:3-4
+  evidence: 'A string cluster_by is joined character by character: ''customer'' becomes c,u,s,t,o,m,e,r.'
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: materialized-view replace keeps IF NOT EXISTS
+  package: dbt-bigquery
+  label: harmless
+  severity: low
+  found_by:
+    rag: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/relations/materialized_view/replace.sql:5-5
+  - dbt-bigquery/src/dbt/include/bigquery/macros/relations/materialized_view/create.sql:5-5
+  evidence: OR REPLACE and IF NOT EXISTS are both rendered; no effect shown.
+  checked: source read
+- title: serverless batch id logged differs from the id submitted
+  package: dbt-bigquery
+  label: harmless
+  severity: low
+  found_by:
+    area: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/python_submissions.py:147-147
+  - dbt-bigquery/src/dbt/adapters/bigquery/python_submissions.py:151-151
+  - dbt-bigquery/src/dbt/adapters/bigquery/python_submissions.py:89-92
+  evidence: Only the logged id differs.
+  checked: source read
+- title: GetColumnsInSelectSqlResult._from_dict is not a classmethod
+  package: dbt-bigquery
+  label: real
+  severity: low
+  found_by:
+    area: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/record/record_types.py:193-193
+  - dbt-bigquery/src/dbt/adapters/bigquery/record/record_types.py:73-75
+  evidence: Replaying a recorded result calls _from_dict on the class and fails. Record/replay mode only.
+  checked: source read
+  upstream: no matching report found
+- title: post_model_hook leaves the model timeout on the connection when context is None
+  package: dbt-bigquery
+  label: harmless
+  severity: low
+  found_by:
+    area: 1
+  places:
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:328-328
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:330-330
+  - dbt-bigquery/src/dbt/adapters/bigquery/impl.py:319-319
+  evidence: No caller passes None in practice.
+  checked: source read
+- title: split_part negative index counts characters instead of delimiters
+  package: dbt-bigquery
+  label: real
+  severity: medium
+  found_by:
+    area: 1
+  places:
+  - dbt-bigquery/src/dbt/include/bigquery/macros/utils/split_part.sql:13-16
+  - dbt-bigquery/src/dbt/include/bigquery/macros/utils/split_part.sql:4-7
+  evidence: The number of delimiters is taken from the length difference, so a delimiter of more than one character gives the wrong position.
+  checked: source read
+  upstream: no matching report found
+- title: OAuth token URL ignores the China domain that the connection host uses
+  package: dbt-snowflake
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/connections.py:77-77
+  - dbt-snowflake/src/dbt/adapters/snowflake/connections.py:547-547
+  - dbt-snowflake/src/dbt/adapters/snowflake/connections.py:413-415
+  evidence: The token URL always ends in .com, while the host logic knows .com.cn.
+  checked: source read
+  upstream: 'already reported: #723'
+- title: duplicate pre/post model hooks shadow warehouse switching
+  package: dbt-snowflake
+  label: wrong
+  severity: high
+  found_by:
+    full: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:366-366
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:375-375
+  evidence: The hooks are defined once each in the class; nothing is shadowed.
+  checked: source read
+- title: alter_column_comment clears undocumented column comments
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    full: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql:137-137
+  - dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql:14-14
+  - dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql:128-128
+  evidence: The loop test is always true, so columns without documentation get an empty comment.
+  checked: source read
+  upstream: 'already reported: #2312'
+- title: platform_detection_timeout_seconds default never reacts to workload identity
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/connections.py:249-251
+  - dbt-snowflake/src/dbt/adapters/snowflake/connections.py:245-245
+  - dbt-snowflake/src/dbt/adapters/snowflake/connections.py:690-690
+  evidence: The conditional runs once in the class body, where the provider is None, so the default is always 0.0.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: rows_affected drops updated and deleted rows for MERGE
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/connections.py:755-757
+  - dbt-snowflake/src/dbt/adapters/snowflake/connections.py:753-754
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/merge.sql:26-26
+  evidence: 5 inserts and 100 updates report rows_affected=5.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: Single-relation catalog reports a different type label than the bulk catalog
+  package: dbt-snowflake
+  label: harmless
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:446-449
+  - dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/policies.py:12-13
+  - dbt-snowflake/src/dbt/include/snowflake/macros/catalog.sql:44-47
+  evidence: A label with an underscore instead of a space; nothing in the repository compares the two.
+  checked: source read
+- title: Python models on an Iceberg REST catalog skip the Iceberg guard
+  package: dbt-snowflake
+  label: harmless
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql:24-28
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql:12-18
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql:28-30
+  evidence: The guard is missing, but no case was shown in which a supported setup gets a wrong result.
+  checked: source read
+- title: Snapshot merge passes a relation that can never be detected as catalog-linked
+  package: dbt-snowflake
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/merge.sql:63-63
+  - dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql:270-287
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:620-627
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/merge.sql:52-52
+  evidence: A catalog-linked snapshot target is not recognised, so the merge is wrapped in a transaction that such databases do not support.
+  checked: source read
+  upstream: no matching report found
+- title: Legacy `catalog` model config is silently ignored by the Snowflake override
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/parse_model.py:59-67
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:812-813
+  - dbt-adapters/src/dbt/adapters/base/impl.py:407-410
+  - dbt-bigquery/src/dbt/adapters/bigquery/parse_model.py:28-30
+  evidence: The base parser and BigQuery fall back to the old `catalog` key; the Snowflake override does not.
+  checked: source read
+  upstream: no matching report found
+- title: Iceberg dynamic tables emit invalid row access policy / tag clauses
+  package: dbt-snowflake
+  label: real
+  severity: high
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql:99-100
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql:113-114
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql:54-55
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql:212-213
+  evidence: The Iceberg branch renders dbt config names (row_access_policy = , table_tag = ) as if they were DDL.
+  checked: source read
+  upstream: no matching report found
+- title: iceberg_rest catalog_name uses integration name
+  package: dbt-snowflake
+  label: harmless
+  severity: low
+  found_by:
+    full: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_iceberg_rest.py:93-93
+  - dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_iceberg_rest.py:49-49
+  evidence: Nothing reads catalog_name from this object.
+  checked: source read
+- title: record/replay description truncation breaks Snowflake column schema
+  package: dbt-snowflake
+  label: real
+  severity: low
+  found_by:
+    rag: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:410-416
+  - dbt-adapters/src/dbt/adapters/record/cursor/description.py:16-24
+  - dbt-adapters/src/dbt/adapters/record/cursor/description.py:26-28
+  - dbt-adapters/src/dbt/adapters/base/impl.py:542-548
+  evidence: Recorded cursor descriptions keep two fields and the caller unpacks six or more. Record/replay mode only.
+  checked: source read
+  upstream: no matching report found
+- title: Model-level auto_refresh=false cannot override the catalog integration
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+    area: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_iceberg_rest.py:98-98
+  - dbt-snowflake/src/dbt/adapters/snowflake/parse_model.py:12-13
+  - dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_common.py:24-25
+  evidence: '`or` treats an explicit False as missing.'
+  checked: source read
+  upstream: no matching report found
+- title: unescaped identifier in SHOW OBJECTS metadata
+  package: dbt-snowflake
+  label: harmless
+  severity: low
+  found_by:
+    full: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql:52-52
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:835-835
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:882-882
+  evidence: Only matters for a table name that contains a single quote.
+  checked: source read
+- title: Run telemetry reads `catalog` while models set `catalog_name`
+  package: dbt-snowflake
+  label: harmless
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:778-784
+  - dbt-adapters/src/dbt/adapters/catalogs/_constants.py:1-1
+  - dbt-snowflake/src/dbt/adapters/snowflake/parse_model.py:59-61
+  evidence: Only anonymous run statistics are affected.
+  checked: source read
+- title: Dynamic table materialization does not set the Iceberg table_format on its target
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/dynamic_table.sql:6-6
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/table.sql:13-19
+  - dbt-snowflake/src/dbt/adapters/snowflake/relation.py:331-336
+  - dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql:136-136
+  evidence: The target has no Iceberg format, so column comments are sent as ALTER TABLE without ICEBERG.
+  checked: source read
+  upstream: no matching report found
+- title: Dynamic table replace omits `ignore grants` when copy_grants is false
+  package: dbt-snowflake
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql:70-70
+  - dbt-snowflake/src/dbt/include/snowflake/macros/apply_grants.sql:12-17
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql:135-135
+  evidence: The clause that keeps grants out of the replace is missing for accounts with Snowflake's 2025 change.
+  checked: source read
+  upstream: 'already reported: #2261'
+- title: Microbatch without unique_key uses a view although the strategy runs a DELETE
+  package: dbt-snowflake
+  label: harmless
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql:75-76
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql:24-26
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental/merge.sql:99-111
+  evidence: Only a model that reads its own target would notice, which microbatch models should not do.
+  checked: source read
+- title: info_schema catalog drops catalog_database
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    full: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_info_schema.py:50-50
+  - dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_info_schema.py:39-39
+  - dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_built_in.py:145-145
+  evidence: The integration reads catalog_database, but its relation class has no such field, so the database macro never sees it.
+  checked: source read
+  upstream: no matching report found
+- title: Grants are not revoked after an in-place ALTER when copy_grants is false
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/dynamic_table.sql:103-103
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/interactive_table.sql:85-85
+  - dbt-adapters/src/dbt/include/global_project/macros/adapters/apply_grants.sql:47-52
+  - dbt-snowflake/src/dbt/include/snowflake/macros/apply_grants.sql:3-4
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql:116-117
+  evidence: An in-place ALTER is treated like a replacement, which drops grants by itself, so old grants stay.
+  checked: source read
+  upstream: no matching report found
+- title: paginated list_relations merges the first page twice
+  package: dbt-snowflake
+  label: wrong
+  severity: medium
+  found_by:
+    rag: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/metadata/list_relations_without_caching.sql:50-52
+  - dbt-snowflake/src/dbt/include/snowflake/macros/metadata/list_relations_without_caching.sql:35-38
+  - dbt-snowflake/src/dbt/include/snowflake/macros/metadata/list_relations_without_caching.sql:50-51
+  evidence: 'agate''s merge is a class method: 2 + 1 rows merge to 3, nothing is counted twice.'
+  checked: source read and shown with a local test (confirm_dbt.py)
+- title: describe_dynamic_table treats a LIKE pattern as an exact name
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+    area: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:834-837
+  - dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py:228-228
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:928-928
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:876-877
+  evidence: SHOW ... LIKE treats _ as a wildcard and the first row is used without checking the name.
+  checked: source read
+  upstream: no matching report found
+- title: transient=true on an Iceberg dynamic table forces a rebuild every run
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/relation.py:190-198
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql:98-98
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql:186-187
+  - dbt-snowflake/src/dbt/adapters/snowflake/relation_configs/dynamic_table.py:349-351
+  evidence: transient=true is compared but never written for Iceberg tables, so it differs on every run.
+  checked: source read
+  upstream: no matching report found
+- title: is_dynamic accepts only Y while is_iceberg accepts YES
+  package: dbt-snowflake
+  label: harmless
+  severity: low
+  found_by:
+    rag: 1
+    area: 1
+  places:
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:599-599
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:614-614
+  evidence: Snowflake returns Y here.
+  checked: source read
+- title: SHOW OBJECTS metadata lookup is prefix-based and takes the first match
+  package: dbt-snowflake
+  label: harmless
+  severity: low
+  found_by:
+    area: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql:52-52
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:440-440
+  evidence: A longer name with the same prefix would be needed, and the result is only a hint.
+  checked: source read
+- title: CLD drops can use CASCADE because the catalog marker is missing
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    area: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/drop.sql:4-7
+  - dbt-snowflake/src/dbt/include/snowflake/macros/adapters.sql:277-277
+  - dbt-snowflake/src/dbt/adapters/snowflake/impl.py:620-620
+  - dbt-snowflake/src/dbt/include/snowflake/macros/materializations/incremental.sql:157-157
+  evidence: The relation carries no catalog marker, so CASCADE is sent to a catalog-linked database.
+  checked: source read
+  upstream: no matching report found
+- title: Iceberg REST CTAS emits COPY GRANTS without OR REPLACE
+  package: dbt-snowflake
+  label: real
+  severity: medium
+  found_by:
+    area: 1
+  places:
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql:301-301
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql:372-372
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql:114-114
+  - dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql:135-135
+  evidence: COPY GRANTS is only valid together with OR REPLACE.
+  checked: source read
+  upstream: no matching report found
+- title: Documented lf_inherited_tags key is silently ignored
+  package: dbt-athena
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/README.md:249-251
+  - dbt-athena/src/dbt/adapters/athena/lakeformation.py:25-29
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/view/create_or_replace_view.sql:5-5
+  evidence: The README documents lf_inherited_tags; the model reads only inherited_tags, so following the README removes inherited tags.
+  checked: source read
+  upstream: no matching report found
+- title: Array inner type loses the Iceberg table type
+  package: dbt-athena
+  label: harmless
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/column.py:102-108
+  - dbt-athena/src/dbt/adapters/athena/column.py:57-58
+  evidence: The only macro that uses the type reduces every Iceberg timestamp to plain timestamp anyway.
+  checked: source read
+- title: Python models on an Iceberg catalog start Spark without Iceberg properties
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/config.py:108-118
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql:67-71
+  - dbt-athena/src/dbt/adapters/athena/constants.py:16-21
+  evidence: The Spark session looks at table_type only; with catalog_name it starts without the Iceberg settings while the model says `using iceberg`.
+  checked: source read
+  upstream: no matching report found
+- title: non-Glue catalog fallback re-enters the Athena list_relations macro
+  package: dbt-athena
+  label: real
+  severity: high
+  found_by:
+    rag: 1
+    full: 1
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1001-1001
+  - dbt-athena/src/dbt/include/athena/macros/adapters/metadata.sql:11-13
+  - dbt-adapters/src/dbt/adapters/sql/impl.py:42-46
+  evidence: 'The fallback calls a macro that calls the same method: RecursionError for Lambda and Hive catalogs.'
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: swap_table derives the target catalog from the source relation
+  package: dbt-athena
+  label: harmless
+  severity: low
+  found_by:
+    agent: 1
+    area: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1113-1114
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1138-1142
+  evidence: The only caller passes two relations from the same database.
+  checked: source read
+- title: Table version expiry lists versions without the CatalogId used to delete them
+  package: dbt-athena
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+    area: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1199-1204
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1238-1243
+  evidence: Versions are listed in the account's default catalog and deleted in the relation's catalog.
+  checked: source read
+  upstream: 'already reported: pull request #1850'
+- title: Partition column comments are never persisted
+  package: dbt-athena
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1350-1353
+  - dbt-athena/src/dbt/adapters/athena/impl.py:819-824
+  evidence: Only StorageDescriptor.Columns is updated; descriptions of partition columns are dropped without a message.
+  checked: source read
+  upstream: no matching report found
+- title: list_schemas ignores its database argument
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+    area: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1432-1436
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1464-1467
+  - dbt-adapters/src/dbt/adapters/base/impl.py:771-773
+  evidence: Schemas are always listed from the default Glue catalog, whatever database was asked for.
+  checked: source read
+  upstream: 'already reported: #2345'
+- title: Custom snapshot_table_column_names break Athena snapshots
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+    full: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1577-1580
+  - dbt-adapters/src/dbt/adapters/base/impl.py:973-975
+  - dbt-adapters/src/dbt/adapters/base/impl.py:1011-1011
+  - dbt-athena/src/dbt/include/athena/macros/materializations/snapshots/snapshot.sql:159-159
+  - dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql:238-244
+  evidence: The override drops column_names and checks the default names, so renamed snapshot columns fail on the second run.
+  checked: source read
+  upstream: 'already reported: #1375'
+- title: Partition-limit fallback never triggers with connection_manager=pyathena
+  package: dbt-athena
+  label: real
+  severity: high
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1699-1704
+  - dbt-athena/src/dbt/adapters/athena/connections_legacy.py:271-271
+  - dbt-athena/src/dbt/adapters/athena/connections_legacy.py:204-204
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1781-1785
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1769-1774
+  evidence: The legacy cursor raises PyAthena's OperationalError, which the fallback does not catch.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: murmur3_hash uses seconds for dates and timestamps, unlike Iceberg's bucket transform
+  package: dbt-athena
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1732-1738
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/helpers/get_partition_batches.sql:72-76
+  evidence: Iceberg hashes dates as days and timestamps as microseconds; this hashes seconds, so batches are built from the wrong buckets.
+  checked: source read
+  upstream: no matching report found
+- title: relation-scoped catalog support is implemented but SchemaMetadataByRelations is not declared
+  package: dbt-athena
+  label: harmless
+  severity: medium
+  found_by:
+    rag: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:202-210
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1055-1060
+  - dbt-athena/src/dbt/include/athena/macros/adapters/metadata.sql:15-17
+  evidence: The slower per-schema path is used; results are the same.
+  checked: source read
+- title: Non-Glue catalogs are not handled in get_glue_table and get_columns_in_relation
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:469-471
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1502-1510
+  - dbt-athena/src/dbt/adapters/athena/utils.py:38-43
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1448-1449
+  evidence: A non-Glue catalog gives CatalogId=None in one place and silently queries the default catalog in the other.
+  checked: source read
+  upstream: no matching report found
+- title: quote override changes a classmethod into an instance method
+  package: dbt-athena
+  label: harmless
+  severity: low
+  found_by:
+    full: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/impl.py:616-620
+  - dbt-adapters/src/dbt/adapters/sql/impl.py:214-215
+  evidence: No path used by Athena calls quote on the class.
+  checked: source read
+- title: athena__get_catalog drops the arguments required by BaseAdapter.get_catalog
+  package: dbt-athena
+  label: harmless
+  severity: high
+  found_by:
+    rag: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/adapters/metadata.sql:2-2
+  - dbt-adapters/src/dbt/adapters/base/impl.py:1505-1509
+  evidence: 'The macro is never called: the adapter overrides the method that would call it.'
+  checked: source read
+- title: Python models never get the snappy compression default
+  package: dbt-athena
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/adapters/python_submissions.sql:5-5
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql:105-105
+  evidence: The caller always passes the key, so the snappy default is never used and Spark gets the text None.
+  checked: source read
+  upstream: no matching report found
+- title: Table classification ignores the catalog file_format
+  package: dbt-athena
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/adapters/relation.sql:45-47
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql:18-20
+  evidence: A Hive table stored as ORC through its catalog is classified as parquet.
+  checked: source read
+  upstream: no matching report found
+- title: Null values in a bucketed partition column crash batching
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/helpers/process_bucket_column.sql:10-11
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1741-1742
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1750-1751
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/helpers/get_partition_batches.sql:87-87
+  evidence: A NULL in a bucketed partition column raises TypeError in murmur3_hash.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: delete_overlapping_partitions does not escape quotes or handle nulls like its sibling formatter
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/helpers.sql:102-103
+  - dbt-athena/src/dbt/adapters/athena/impl.py:1750-1757
+  evidence: A partition value with an apostrophe breaks the Glue expression, and a NULL string breaks the concatenation.
+  checked: source read
+  upstream: no matching report found
+- title: Iceberg incremental full refresh renames relations that cannot be renamed
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql:109-112
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql:102-107
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql:152-156
+  evidence: The rename branch runs for every Iceberg full refresh, also for views and S3 Tables, which cannot be renamed.
+  checked: source read
+  upstream: 'already reported: #2368'
+- title: Leftover incremental temp table is looked up in the wrong schema when temp_schema is set
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql:29-31
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql:32-32
+  - dbt-athena/src/dbt/include/athena/macros/adapters/relation.sql:55-60
+  evidence: The old temporary table is looked up in the model's schema, but it lives in temp_schema.
+  checked: source read
+  upstream: no matching report found
+- title: Iceberg incremental full-refresh swap runs on non-unique locations and deletes the new data
+  package: dbt-athena
+  label: real
+  severity: high
+  found_by:
+    agent: 1
+    area: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql:69-73
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql:66-68
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql:78-84
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql:113-114
+  - dbt-athena/src/dbt/include/athena/macros/adapters/relation.sql:18-18
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql:125-131
+  evidence: The guard is inverted and always true. With a non-unique location, the new table shares the old one's S3 prefix, and dropping the backup deletes the new data.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: 'already reported: pull request #2385'
+- title: force_batch result is stored in a variable that is never returned
+  package: dbt-athena
+  label: harmless
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql:226-228
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql:242-242
+  evidence: Only the text of the result message is lost.
+  checked: source read
+- title: Hive HA uniqueness guard uses a different s3_data_naming default than the code that builds the location
+  package: dbt-athena
+  label: real
+  severity: high
+  found_by:
+    agent: 1
+    full: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql:19-19
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql:31-31
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql:29-33
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql:73-73
+  - dbt-athena/README.md:176-176
+  evidence: The guard falls back to table_unique instead of the profile's setting, so a profile with schema_table passes it and the build empties the live prefix.
+  checked: source read
+  upstream: no matching report found
+- title: Table and view materializations skip hooks declared outside the transaction
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/table.sql:48-48
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/view/view.sql:9-9
+  - dbt-athena/src/dbt/include/athena/macros/materializations/hooks.sql:1-3
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/incremental.sql:49-52
+  evidence: 'Table and view models run only the hooks inside the transaction; hooks with transaction: false are skipped without a message.'
+  checked: source read
+  upstream: no matching report found
+- title: Seed upload with external_location puts the staging CSV in the target location, which is then wiped
+  package: dbt-athena
+  label: real
+  severity: high
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql:110-117
+  - dbt-athena/src/dbt/adapters/athena/impl.py:427-428
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql:54-54
+  - dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql:175-179
+  evidence: The staging CSV is uploaded to the target's location, which is then emptied before and after the table is built.
+  checked: source read
+  upstream: no matching report found
+- title: create_csv_table_insert returns an undefined variable
+  package: dbt-athena
+  label: harmless
+  severity: low
+  found_by:
+    full: 1
+    area: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql:86-86
+  - dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql:189-189
+  evidence: Only the compiled SQL shown for a seed is lost.
+  checked: source read
+- title: Snapshot merges ignore dbt_valid_to_current
+  package: dbt-athena
+  label: real
+  severity: high
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/snapshots/snapshot.sql:101-102
+  - dbt-athena/src/dbt/include/athena/macros/materializations/snapshots/snapshot.sql:43-47
+  - dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/snapshot_merge.sql:17-24
+  - dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql:296-300
+  evidence: The merges look only for dbt_valid_to is null. With dbt_valid_to_current set, changed rows are never closed (Iceberg) or are lost (Hive).
+  checked: source read
+  upstream: 'already reported: #1942'
+- title: Composite snapshot unique_key columns leak into the target table
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/snapshots/snapshot.sql:169-187
+  - dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/helpers.sql:304-308
+  - dbt-adapters/src/dbt/include/global_project/macros/materializations/snapshots/snapshot.sql:52-52
+  evidence: Only dbt_unique_key is filtered out, so dbt_unique_key_1, _2 are added to the snapshot table.
+  checked: source read
+  upstream: 'already reported: #1703'
+- title: ddl_data_type collapses Iceberg nested types containing a timestamp to plain timestamp
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/utils/ddl_dml_data_type.sql:19-22
+  - dbt-athena/src/dbt/adapters/athena/column.py:97-109
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/column_helpers.sql:10-10
+  evidence: array(timestamp) becomes timestamp when a column is added to an Iceberg table.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: 'already reported: pull request #2211'
+- title: Catalog-resolved Iceberg models still get Hive timestamp precision
+  package: dbt-athena
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+    area: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/utils/timestamps.sql:8-10
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/helpers/resolve_table_type.sql:11-18
+  - dbt-athena/src/dbt/include/athena/macros/materializations/snapshots/snapshot.sql:128-129
+  evidence: The cast reads table_type only, so Iceberg through catalog_name gets timestamp instead of timestamp(6).
+  checked: source read
+  upstream: no matching report found
+- title: query comment is discarded
+  package: dbt-athena
+  label: wrong
+  severity: low
+  found_by:
+    area: 1
+  places:
+  - dbt-athena/src/dbt/adapters/athena/query_headers.py:10-10
+  evidence: The adapter adds the query comment itself, by design.
+  checked: source read
+- title: relation passed as a subquery to get_partition_batches
+  package: dbt-athena
+  label: harmless
+  severity: medium
+  found_by:
+    area: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/helpers.sql:33-33
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/merge.sql:52-52
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/table/create_table_as.sql:187-187
+  evidence: A relation in parentheses is valid SQL.
+  checked: source read
+- title: query_result undefined in force_batch branches
+  package: dbt-athena
+  label: harmless
+  severity: low
+  found_by:
+    area: 1
+  places:
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/helpers.sql:83-83
+  - dbt-athena/src/dbt/include/athena/macros/materializations/models/incremental/merge.sql:161-161
+  evidence: Only the text of the result message is lost.
+  checked: source read
+- title: duplicate connection keys
+  package: dbt-redshift
+  label: harmless
+  severity: low
+  found_by:
+    full: 1
+    area: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:217-220
+  evidence: Two connection fields are listed twice in debug output.
+  checked: source read
+- title: IDC connection logs print a literal placeholder
+  package: dbt-redshift
+  label: harmless
+  severity: low
+  found_by:
+    full: 1
+    area: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:381-381
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:420-420
+  evidence: Only a log line is wrong.
+  checked: source read
+- title: cancel assumes a backend pid was recorded
+  package: dbt-redshift
+  label: harmless
+  severity: medium
+  found_by:
+    full: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:509-509
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:684-684
+  evidence: The query for the process id always returns a value.
+  checked: source read
+- title: retry reconnect drops session state set by pre_model_hook
+  package: dbt-redshift
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:718-719
+  - dbt-redshift/src/dbt/adapters/redshift/impl.py:810-813
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:465-469
+  evidence: The retry opens a new session without the model's USE and query_group, so the statement can run in the wrong database.
+  checked: source read
+  upstream: no matching report found
+- title: sort config is typed as a single string
+  package: dbt-redshift
+  label: harmless
+  severity: low
+  found_by:
+    rag: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/impl.py:147-147
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:42-42
+  evidence: The declared type is not enforced.
+  checked: source read
+- title: grants crash when credentials.user is unset
+  package: dbt-redshift
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+    full: 1
+    rag: 1
+    area: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/impl.py:570-570
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:135-135
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:370-373
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:386-388
+  - dbt-adapters/src/dbt/include/global_project/macros/adapters/apply_grants.sql:150-150
+  evidence: user is optional for IAM role profiles, and .lower() is called on None for every existing relation with grants.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: cached relation links compare a raw schema to lowercased ones
+  package: dbt-redshift
+  label: harmless
+  severity: low
+  found_by:
+    full: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/impl.py:732-732
+  - dbt-redshift/src/dbt/adapters/redshift/impl.py:743-743
+  evidence: Needs mixed-case schema names, and no wrong result was shown.
+  checked: source read
+- title: query_group is not escaped when set per model
+  package: dbt-redshift
+  label: real
+  severity: low
+  found_by:
+    rag: 1
+    full: 1
+    agent: 1
+    area: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/impl.py:772-772
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:468-468
+  evidence: A single quote in a model's query_group breaks the SET statement; the connection path doubles it.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: materialized view dist key keeps user case and never matches the database
+  package: dbt-redshift
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/dist.py:108-108
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/dist.py:141-142
+  - dbt-redshift/src/dbt/adapters/redshift/relation.py:114-118
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:6-6
+  evidence: dist='ID' is compared with id, so the materialized view is rebuilt on every run.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: a NULL diststyle becomes an invalid empty diststyle
+  package: dbt-redshift
+  label: harmless
+  severity: low
+  found_by:
+    full: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/dist.py:135-135
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/dist.py:133-133
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/dist.py:145-145
+  evidence: The only caller skips empty values.
+  checked: source read
+- title: dist parsing assumes a string
+  package: dbt-redshift
+  label: harmless
+  severity: medium
+  found_by:
+    rag: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/dist.py:95-95
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:3-3
+  evidence: An invalid config fails with a less helpful message.
+  checked: source read
+- title: materialized-view query parsing is case- and whitespace-sensitive
+  package: dbt-redshift
+  label: harmless
+  severity: low
+  found_by:
+    rag: 1
+  places:
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py:284-284
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py:251-251
+  evidence: The parsed query is not compared with anything.
+  checked: source read
+- title: check_schema_exists double-quotes an already-quoted database
+  package: dbt-redshift
+  label: harmless
+  severity: medium
+  found_by:
+    rag: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:426-426
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:404-408
+  evidence: No caller in the repository passes a quoted name.
+  checked: source read
+- title: check_schema_exists uses LIKE in SHOW mode but equality elsewhere
+  package: dbt-redshift
+  label: real
+  severity: low
+  found_by:
+    agent: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:426-427
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:432-432
+  - dbt-postgres/src/dbt/include/postgres/macros/adapters.sql:145-145
+  - dbt-adapters/src/dbt/adapters/sql/impl.py:235-235
+  evidence: In SHOW mode _ is a wildcard, so dbt_foo is reported to exist when only dbtxfoo does.
+  checked: source read
+  upstream: no matching report found
+- title: native ALTER COLUMN TYPE can run inside a transaction
+  package: dbt-redshift
+  label: real
+  severity: medium
+  found_by:
+    full: 1
+    agent: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:494-494
+  - dbt-redshift/src/dbt/adapters/redshift/connections.py:500-500
+  evidence: The native ALTER is chosen from the flag alone; with autocommit off it runs inside a transaction, which Redshift refuses.
+  checked: source read
+  upstream: 'already reported: #2240'
+- title: native ALTER COLUMN TYPE chosen without checking the old type
+  package: dbt-redshift
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:495-495
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:484-486
+  - dbt-adapters/src/dbt/include/global_project/macros/materializations/models/incremental/on_schema_change.sql:93-93
+  evidence: Only the new type is checked, so integer to varchar takes the native path, which supports size changes only.
+  checked: source read
+  upstream: no matching report found
+- title: extended-grants revoke does not quote grantees
+  package: dbt-redshift
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters/apply_grants.sql:116-117
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters/apply_grants.sql:95-96
+  - dbt-adapters/src/dbt/include/global_project/macros/adapters/apply_grants.sql:82-86
+  evidence: Revokes with the extended grants flag use raw names, so a user such as jane@x.com gives invalid SQL; the base macro quotes them.
+  checked: source read
+  upstream: 'already reported: #156'
+- title: catalog for a non-connected database uses the connected database's metadata
+  package: dbt-redshift
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/catalog/by_schema.sql:17-17
+  - dbt-redshift/src/dbt/include/redshift/macros/catalog/by_relation.sql:17-17
+  - dbt-redshift/src/dbt/include/redshift/macros/catalog/by_schema.sql:34-34
+  - dbt-redshift/src/dbt/include/redshift/macros/catalog/catalog.sql:36-38
+  - dbt-redshift/src/dbt/adapters/redshift/impl.py:701-703
+  evidence: Table statistics are joined on schema and name only, so a same-named table in another database gets the wrong statistics.
+  checked: source read
+  upstream: no matching report found
+- title: materialized view create ignores sort_type, so interleaved rebuilds every run
+  package: dbt-redshift
+  label: real
+  severity: high
+  found_by:
+    agent: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/create.sql:9-9
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/sort.py:128-129
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/sort.py:169-169
+  - dbt-redshift/src/dbt/adapters/redshift/relation.py:120-124
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:21-21
+  evidence: An interleaved sort key is created as compound and then compared as interleaved, so the view is rebuilt on every run.
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: listagg with limit_num drops single-element groups
+  package: dbt-redshift
+  label: real
+  severity: medium
+  found_by:
+    agent: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/utils/listagg.sql:13-13
+  - dbt-postgres/src/dbt/include/postgres/macros/utils/listagg.sql:10-10
+  evidence: 'The pattern needs at least one delimiter: a group with one value returns nothing.'
+  checked: source read and shown with a local test (confirm_dbt.py)
+  upstream: no matching report found
+- title: function relation macro called without redshift__ prefix
+  package: dbt-redshift
+  label: wrong
+  severity: high
+  found_by:
+    area: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:334-334
+  - dbt-redshift/src/dbt/include/redshift/macros/adapters.sql:373-373
+  evidence: The unprefixed macro is the dispatcher in the base package, which this condition could not see.
+  checked: source read
+- title: MV definition lookup is case-sensitive and unguarded
+  package: dbt-redshift
+  label: harmless
+  severity: low
+  found_by:
+    area: 1
+  places:
+  - dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/describe.sql:50-51
+  - dbt-redshift/src/dbt/include/redshift/macros/relations/materialized_view/describe.sql:21-23
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py:199-199
+  - dbt-redshift/src/dbt/adapters/redshift/relation_configs/materialized_view.py:248-248
+  evidence: The name comes from the warehouse in the same case.
+  checked: source read

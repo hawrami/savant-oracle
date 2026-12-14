@@ -1,0 +1,90 @@
+id: R2
+type: references
+tool: ask
+question: List every place the behavior flag `enable_truthy_nulls_equals_macro` is declared, read in macros or Python,
+  or switched on by a test. Ignore changelogs and comments.
+derivation: grep for the flag in .py and .sql, comments removed
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 132
+    end: 132
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/utils/equals.sql
+    start: 6
+    end: 6
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/utils/equals.sql
+    start: 2
+    end: 2
+- any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/merge.sql
+    start: 14
+    end: 14
+- any:
+  - path: dbt-bigquery/src/dbt/include/bigquery/macros/utils/equals.sql
+    start: 2
+    end: 2
+- any:
+  - path: dbt-bigquery/tests/functional/adapter/incremental/test_incremental_strategies.py
+    start: 139
+    end: 139
+- any:
+  - path: dbt-bigquery/tests/functional/adapter/incremental/test_incremental_strategies.py
+    start: 172
+    end: 172
+- any:
+  - path: dbt-bigquery/tests/functional/adapter/incremental/test_incremental_unique_id.py
+    start: 61
+    end: 61
+- any:
+  - path: dbt-postgres/src/dbt/include/postgres/macros/utils/equals.sql
+    start: 2
+    end: 2
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/utils/equals.sql
+    start: 2
+    end: 2
+optional:
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 132
+  end: 132
+- path: dbt-adapters/src/dbt/include/global_project/macros/utils/equals.sql
+  start: 6
+  end: 6
+- path: dbt-athena/src/dbt/include/athena/macros/utils/equals.sql
+  start: 2
+  end: 2
+- path: dbt-bigquery/.changes/1.11.1-b1.md
+  start: 34
+  end: 34
+- path: dbt-bigquery/.changes/1.11.1/Fixes-20260429-174056.yaml
+  start: 2
+  end: 2
+- path: dbt-bigquery/CHANGELOG.md
+  start: 104
+  end: 104
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/merge.sql
+  start: 4
+  end: 4
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/materializations/incremental_strategy/merge.sql
+  start: 14
+  end: 14
+- path: dbt-bigquery/src/dbt/include/bigquery/macros/utils/equals.sql
+  start: 2
+  end: 2
+- path: dbt-bigquery/tests/functional/adapter/incremental/test_incremental_strategies.py
+  start: 139
+  end: 139
+- path: dbt-bigquery/tests/functional/adapter/incremental/test_incremental_strategies.py
+  start: 172
+  end: 172
+- path: dbt-bigquery/tests/functional/adapter/incremental/test_incremental_unique_id.py
+  start: 61
+  end: 61
+- path: dbt-postgres/src/dbt/include/postgres/macros/utils/equals.sql
+  start: 2
+  end: 2
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/utils/equals.sql
+  start: 2
+  end: 2

@@ -1,0 +1,70 @@
+id: T6
+type: trace
+tool: trace
+question: the Iceberg location configs `base_location_root` and `base_location_subpath`, across all adapters, from
+  config to the location that ends up in DDL. Cover Python and SQL/Jinja under src/. Leave out tests, documentation,
+  docstrings and comments.
+derivation: grep in all src, comments removed
+truth:
+- any:
+  - path: dbt-bigquery/src/dbt/adapters/bigquery/catalogs/_biglake_metastore.py
+    start: 40
+    end: 42
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+    start: 168
+    end: 169
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/parse_model.py
+    start: 46
+    end: 49
+- any:
+  - path: dbt-snowflake/src/dbt/adapters/snowflake/relation.py
+    start: 357
+    end: 360
+optional:
+- path: dbt-bigquery/src/dbt/adapters/bigquery/catalogs/_biglake_metastore.py
+  start: 40
+  end: 42
+- path: dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_built_in.py
+  start: 33
+  end: 33
+- path: dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_built_in.py
+  start: 124
+  end: 124
+- path: dbt-snowflake/src/dbt/adapters/snowflake/catalogs/_built_in.py
+  start: 132
+  end: 135
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 93
+  end: 93
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 168
+  end: 169
+- path: dbt-snowflake/src/dbt/adapters/snowflake/parse_model.py
+  start: 34
+  end: 34
+- path: dbt-snowflake/src/dbt/adapters/snowflake/parse_model.py
+  start: 38
+  end: 38
+- path: dbt-snowflake/src/dbt/adapters/snowflake/parse_model.py
+  start: 46
+  end: 49
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation.py
+  start: 355
+  end: 361
+- path: dbt-snowflake/src/dbt/adapters/snowflake/relation.py
+  start: 366
+  end: 366
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create.sql
+  start: 90
+  end: 90
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/create_or_alter.sql
+  start: 201
+  end: 201
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/dynamic_table/replace.sql
+  start: 104
+  end: 104
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/relations/table/create.sql
+  start: 206
+  end: 206

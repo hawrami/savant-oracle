@@ -1,0 +1,209 @@
+id: C6
+type: whole-repo
+tool: ask
+repo: confirm
+question: Which methods declared in Go interfaces are never called or otherwise mentioned anywhere in the repository, apart
+  from interface declarations and method definitions with that name? Go by name, and ignore comments and strings. Cite the
+  declaration in the interface.
+derivation: interface methods minus every identifier that is not a declaration
+truth:
+- what: AppConfigurer.GetName
+  any:
+  - path: pkg/config/app_config.go
+    start: 47
+    end: 47
+- what: AppConfigurer.GetUserConfigDir
+  any:
+  - path: pkg/config/app_config.go
+    start: 53
+    end: 53
+- what: instruction.isInstruction
+  any:
+  - path: pkg/gocui/escape.go
+    start: 71
+    end: 71
+- what: ICommitFileTree.GetAllFiles
+  any:
+  - path: pkg/gui/filetree/commit_file_tree.go
+    start: 16
+    end: 16
+  - path: pkg/gui/filetree/file_tree.go
+    start: 51
+    end: 51
+- what: IRepoStateAccessor.GetViewsSetup
+  any:
+  - path: pkg/gui/types/common.go
+    start: 503
+    end: 503
+- what: IRepoStateAccessor.SetMainPanes
+  any:
+  - path: pkg/gui/types/common.go
+    start: 513
+    end: 513
+- what: IBaseContext.GetOptionsMap
+  any:
+  - path: pkg/gui/types/context.go
+    start: 95
+    end: 95
+- what: IFilterableContext.IsFilterableContext
+  any:
+  - path: pkg/gui/types/context.go
+    start: 146
+    end: 146
+- what: ISearchableContext.IsSearchableContext
+  any:
+  - path: pkg/gui/types/context.go
+    start: 168
+    end: 168
+- what: IListContext.GetSelectedItemIds
+  any:
+  - path: pkg/gui/types/context.go
+    start: 341
+    end: 341
+- what: IListContext.IsListContext
+  any:
+  - path: pkg/gui/types/context.go
+    start: 348
+    end: 348
+- what: IContextMgr.ForEach
+  any:
+  - path: pkg/gui/types/context.go
+    start: 493
+    end: 493
+- what: UpdateTask.IsUpdateTask
+  any:
+  - path: pkg/gui/types/rendering.go
+    start: 55
+    end: 55
+- what: GuiDriver.CheckedOutRef
+  any:
+  - path: pkg/integration/types/types.go
+    start: 88
+    end: 88
+optional:
+- path: pkg/gui/gui_driver.go
+  start: 318
+  end: 318
+- path: pkg/integration/components/test_test.go
+  start: 149
+  end: 149
+- path: pkg/integration/types/types.go
+  start: 88
+  end: 88
+- path: pkg/gui/context.go
+  start: 290
+  end: 290
+- path: pkg/gui/types/context.go
+  start: 493
+  end: 493
+- path: pkg/gui/filetree/commit_file_tree.go
+  start: 16
+  end: 16
+- path: pkg/gui/filetree/commit_file_tree.go
+  start: 96
+  end: 96
+- path: pkg/gui/filetree/file_tree.go
+  start: 51
+  end: 51
+- path: pkg/gui/filetree/file_tree.go
+  start: 194
+  end: 194
+- path: pkg/config/app_config.go
+  start: 47
+  end: 47
+- path: pkg/config/app_config.go
+  start: 795
+  end: 795
+- path: pkg/gui/context/base_context.go
+  start: 80
+  end: 80
+- path: pkg/gui/types/context.go
+  start: 95
+  end: 95
+- path: pkg/gui/context/list_view_model.go
+  start: 54
+  end: 54
+- path: pkg/gui/filetree/commit_file_tree_view_model.go
+  start: 116
+  end: 116
+- path: pkg/gui/filetree/file_tree_view_model.go
+  start: 72
+  end: 72
+- path: pkg/gui/types/context.go
+  start: 341
+  end: 341
+- path: pkg/config/app_config.go
+  start: 53
+  end: 53
+- path: pkg/config/app_config.go
+  start: 850
+  end: 850
+- path: pkg/gui/gui.go
+  start: 317
+  end: 317
+- path: pkg/gui/types/common.go
+  start: 503
+  end: 503
+- path: pkg/gui/context/filtered_list_view_model.go
+  start: 25
+  end: 25
+- path: pkg/gui/filetree/commit_file_tree_view_model.go
+  start: 263
+  end: 263
+- path: pkg/gui/filetree/file_tree_view_model.go
+  start: 283
+  end: 283
+- path: pkg/gui/types/context.go
+  start: 146
+  end: 146
+- path: pkg/gui/context/list_context_trait.go
+  start: 41
+  end: 41
+- path: pkg/gui/types/context.go
+  start: 348
+  end: 348
+- path: pkg/gui/context/search_trait.go
+  start: 36
+  end: 36
+- path: pkg/gui/types/context.go
+  start: 168
+  end: 168
+- path: pkg/gui/types/rendering.go
+  start: 55
+  end: 55
+- path: pkg/gui/types/rendering.go
+  start: 62
+  end: 62
+- path: pkg/gui/types/rendering.go
+  start: 72
+  end: 72
+- path: pkg/gui/types/rendering.go
+  start: 84
+  end: 84
+- path: pkg/gui/types/rendering.go
+  start: 121
+  end: 121
+- path: pkg/gui/types/rendering.go
+  start: 139
+  end: 139
+- path: pkg/gui/gui.go
+  start: 373
+  end: 373
+- path: pkg/gui/types/common.go
+  start: 513
+  end: 513
+- path: pkg/gocui/escape.go
+  start: 71
+  end: 71
+- path: pkg/gocui/escape.go
+  start: 75
+  end: 75
+- path: pkg/gocui/escape.go
+  start: 82
+  end: 82
+- path: pkg/gocui/escape.go
+  start: 90
+  end: 90
+- path: pkg/gocui/escape.go
+  start: 94
+  end: 94

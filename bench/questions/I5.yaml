@@ -1,0 +1,76 @@
+id: I5
+type: impact
+tool: impact
+question: 'The catalog query result column `table_owner` is renamed to `relation_owner` across dbt: every adapter
+  must now produce `relation_owner`, and code that consumes or lists catalog columns must use the new name. Only
+  look at files under a package''s src/ directory, and ignore the dbt-tests-adapter package, tests and changelogs.'
+derivation: grep for the column in SQL and Python, comments removed
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/adapters/base/impl.py
+    start: 1425
+    end: 1425
+- any:
+  - path: dbt-postgres/src/dbt/include/postgres/macros/catalog.sql
+    start: 26
+    end: 26
+- any:
+  - path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+    start: 115
+    end: 115
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/catalog/catalog.sql
+    start: 62
+    end: 62
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/catalog/catalog.sql
+    start: 68
+    end: 68
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/catalog.sql
+    start: 51
+    end: 51
+- any:
+  - path: dbt-spark/src/dbt/adapters/spark/column.py
+    start: 16
+    end: 16
+- any:
+  - path: dbt-spark/src/dbt/adapters/spark/impl.py
+    start: 97
+    end: 97
+- any:
+  - path: dbt-spark/src/dbt/adapters/spark/impl.py
+    start: 301
+    end: 301
+- any:
+  - path: dbt-spark/src/dbt/adapters/spark/impl.py
+    start: 360
+    end: 360
+optional:
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 109
+  end: 109
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 511
+  end: 511
+- path: dbt-redshift/src/dbt/adapters/redshift/impl.py
+  start: 551
+  end: 551
+- path: dbt-redshift/src/dbt/include/redshift/macros/catalog/by_relation.sql
+  start: 33
+  end: 36
+- path: dbt-redshift/src/dbt/include/redshift/macros/catalog/by_schema.sql
+  start: 33
+  end: 36
+- path: dbt-redshift/src/dbt/include/redshift/macros/catalog/catalog.sql
+  start: 58
+  end: 58
+- path: dbt-spark/src/dbt/adapters/spark/column.py
+  start: 66
+  end: 66
+- path: dbt-spark/src/dbt/adapters/spark/impl.py
+  start: 91
+  end: 91
+- path: dbt-spark/src/dbt/adapters/spark/impl.py
+  start: 384
+  end: 384

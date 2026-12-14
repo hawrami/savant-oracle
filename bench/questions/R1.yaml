@@ -1,0 +1,89 @@
+id: R1
+type: references
+tool: ask
+question: List every place where the seed configuration `quote_columns` is read from a model's config. Only look
+  at files under a package's src/ directory, and ignore the dbt-tests-adapter package, tests and changelogs.
+derivation: grep for get('quote_columns'
+truth:
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/seeds/helpers.sql
+    start: 8
+    end: 8
+- any:
+  - path: dbt-adapters/src/dbt/include/global_project/macros/materializations/seeds/helpers.sql
+    start: 77
+    end: 77
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+    start: 40
+    end: 40
+- any:
+  - path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+    start: 97
+    end: 97
+- any:
+  - path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/seed.sql
+    start: 13
+    end: 13
+- any:
+  - path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/seed.sql
+    start: 45
+    end: 45
+- any:
+  - path: dbt-redshift/src/dbt/include/redshift/macros/materializations/seeds/helpers.sql
+    start: 3
+    end: 3
+- any:
+  - path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+    start: 11
+    end: 11
+- any:
+  - path: dbt-spark/src/dbt/include/spark/macros/materializations/seed.sql
+    start: 56
+    end: 56
+optional:
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 1209
+  end: 1211
+- path: dbt-adapters/src/dbt/adapters/base/impl.py
+  start: 1217
+  end: 1217
+- path: dbt-adapters/src/dbt/adapters/exceptions/compilation.py
+  start: 236
+  end: 236
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/seeds/helpers.sql
+  start: 8
+  end: 8
+- path: dbt-adapters/src/dbt/include/global_project/macros/materializations/seeds/helpers.sql
+  start: 77
+  end: 77
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 40
+  end: 40
+- path: dbt-athena/src/dbt/include/athena/macros/materializations/seeds/helpers.sql
+  start: 97
+  end: 97
+- path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/seed.sql
+  start: 13
+  end: 13
+- path: dbt-lakecompute/src/dbt/include/lakecompute/macros/materializations/seed.sql
+  start: 45
+  end: 45
+- path: dbt-redshift/src/dbt/include/redshift/macros/materializations/seeds/helpers.sql
+  start: 3
+  end: 3
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 641
+  end: 643
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 648
+  end: 648
+- path: dbt-snowflake/src/dbt/adapters/snowflake/impl.py
+  start: 653
+  end: 653
+- path: dbt-snowflake/src/dbt/include/snowflake/macros/materializations/seed.sql
+  start: 11
+  end: 11
+- path: dbt-spark/src/dbt/include/spark/macros/materializations/seed.sql
+  start: 56
+  end: 56
