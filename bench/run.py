@@ -61,7 +61,7 @@ async def main():
             user = f"<paths>\n{tree(p.files)}\n</paths>\n<task>\n{task_text(q)}\n</task>"
             r = await savant.complete(EXPAND, user, est_tokens(len(user)), EXPAND_SCHEMA, effort="low")
             got = json.loads(r.content)["queries"][:12]
-            if len({x for x in got if len(x) > 2}) < 12:  # W2 once got the placeholders "q1" and "q2", see the README's fine print
+            if len({x for x in got if len(x) > 2}) < 12:  # W2 first got "q1" and "q2": results/w2_faulty_rag.jsonl
                 raise SavantError(f"{q['id']}: expected 12 search queries, got {got}", "bad_queries")
             expanded[q["id"]] = got
             qfile.write_text(json.dumps(expanded, indent=1))
